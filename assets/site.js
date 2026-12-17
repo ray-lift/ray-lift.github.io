@@ -17,6 +17,7 @@
 
   for (const panel of document.querySelectorAll('.scene-films')) {
     const video = panel.querySelector('video');
+    const dataset = datasets.find(b => b.getAttribute('aria-controls') === panel.id).textContent;
     const choices = panel.querySelectorAll('[data-src]');
     const controls = panel.querySelector('.film-controls');
     const toggle = controls.querySelector('button');
@@ -33,7 +34,7 @@
       toggle.setAttribute('aria-label',toggle.title);
       if (Number.isFinite(video.duration)) seek.max = video.duration;
       seek.value = video.currentTime;
-      time.textContent = clock(video.currentTime) + ' / ' + clock(Number(seek.max));
+      time.textContent = clock(video.currentTime) + ' / ' + clock(Math.ceil(Number(seek.max)));
     }
     function sync() {
       if (playing && visible && !panel.hidden && !document.hidden) {
@@ -41,6 +42,7 @@
           if (err.name !== 'AbortError') { playing = false; update(); }
         });
       } else video.pause();
+      update();
     }
     function togglePlay() {
       playing = video.paused;
@@ -59,7 +61,7 @@
     for (const choice of choices) choice.addEventListener('click',() => {
       if (choice.getAttribute('aria-pressed') === 'true') return;
       for (const item of choices) item.setAttribute('aria-pressed',String(item === choice));
-      video.setAttribute('aria-label','Occ3D-nuScenes ' + choice.textContent.toLowerCase());
+      video.setAttribute('aria-label',dataset + ' ' + choice.textContent.toLowerCase());
       video.poster = choice.dataset.src.replace(/\.mp4$/,'.webp');
       video.src = link.href = choice.dataset.src;
       sync();

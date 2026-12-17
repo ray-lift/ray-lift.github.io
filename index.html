@@ -23,10 +23,10 @@
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.26376">
   <link rel="icon" href="assets/raylift.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/google-sans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=6">
+  <link rel="stylesheet" href="assets/site.css?v=7">
   <link rel="stylesheet" href="assets/player.css?v=3">
   <script defer src="assets/player.js?v=3"></script>
-  <script defer src="assets/site.js?v=6"></script>
+  <script defer src="assets/site.js?v=7"></script>
 </head>
 <body>
 <a class="skip-link" href="#overview">Skip to overview</a>
@@ -287,7 +287,7 @@
       <button type="button" data-src="assets/scenes/scene-1059.mp4" aria-pressed="false"><span>Scene </span>1059</button>
     </div>
     <video width="1440" height="810" muted playsinline loop controls preload="none" aria-label="Occ3D-nuScenes scene 0012" aria-describedby="scene-description" poster="assets/scenes/scene-0012.webp" src="assets/scenes/scene-0012.mp4"></video>
-    <figcaption id="scene-description" class="visually-hidden">Three front camera views appear above the ground truth on the left and RayLift’s 3D occupancy prediction on the right.</figcaption>
+    <p id="scene-description" class="visually-hidden">Three front camera views appear above the ground truth on the left and RayLift’s 3D occupancy prediction on the right.</p>
     <div class="film-controls" hidden>
       <button type="button" aria-label="Play scene" title="Play scene">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -310,13 +310,28 @@
     </div>
     <button class="rl-zoom" type="button" aria-label="Enlarge SurroundOcc scene 0331"><img src="assets/scenes/surroundocc-1.webp" width="1968" height="624" loading="lazy" alt="A truck at an intersection. Three camera views above ground truth and RayLift occupancy."></button>
   </figure>
-  <figure class="panorama" id="waymo" aria-label="Occ3D-Waymo predictions">
+  <figure class="scene-films" id="waymo" aria-label="Occ3D-Waymo validation videos">
     <div class="scene-picker" role="group" aria-label="Choose an Occ3D-Waymo scene">
-      <button type="button" data-src="assets/scenes/waymo-2.webp" data-alt="A busy crosswalk" aria-pressed="true">Scene 003</button>
-      <button type="button" data-src="assets/scenes/waymo-4.webp" data-alt="Pedestrians and a pickup truck" aria-pressed="false">Scene 073</button>
+      <button type="button" data-src="assets/scenes/waymo-000.mp4" aria-pressed="true"><span>Scene </span>000</button>
+      <button type="button" data-src="assets/scenes/waymo-003.mp4" aria-pressed="false"><span>Scene </span>003</button>
+      <button type="button" data-src="assets/scenes/waymo-015.mp4" aria-pressed="false"><span>Scene </span>015</button>
+      <button type="button" data-src="assets/scenes/waymo-073.mp4" aria-pressed="false"><span>Scene </span>073</button>
     </div>
-    <button class="rl-zoom" type="button" aria-label="Enlarge Occ3D-Waymo scene 003"><img src="assets/scenes/waymo-2.webp" width="1968" height="642" loading="lazy" alt="A busy crosswalk. Three camera views above ground truth and RayLift occupancy."></button>
-    <figcaption>Both 3D views use the official camera visibility mask. <a href="https://arxiv.org/pdf/2612.26376#page=25">All four scenes in Figure 7</a></figcaption>
+    <video width="1440" height="810" muted playsinline loop controls preload="none" aria-label="Occ3D-Waymo scene 000" aria-describedby="waymo-description" poster="assets/scenes/waymo-000.webp" src="assets/scenes/waymo-000.mp4"></video>
+    <p id="waymo-description" class="visually-hidden">Three front camera views appear above the ground truth on the left and RayLift’s 3D occupancy prediction on the right.</p>
+    <div class="film-controls" hidden>
+      <button type="button" aria-label="Play scene" title="Play scene">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+        </svg>
+      </button>
+      <input type="range" min="0" max="20" step="0.1" value="0" aria-label="Video position in seconds">
+      <span class="film-time">0:00 / 0:20</span>
+      <a href="assets/scenes/waymo-000.mp4" target="_blank" rel="noopener" title="Open video in a new tab" aria-label="Open video in a new tab">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"/></svg>
+      </a>
+    </div>
+    <figcaption class="mask-note">Both 3D views use the official camera visibility mask.</figcaption>
   </figure>
 </section>
 
