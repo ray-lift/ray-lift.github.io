@@ -23,10 +23,10 @@
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.26376">
   <link rel="icon" href="assets/raylift.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/google-sans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=4">
+  <link rel="stylesheet" href="assets/site.css?v=5">
   <link rel="stylesheet" href="assets/player.css?v=3">
   <script defer src="assets/player.js?v=3"></script>
-  <script defer src="assets/site.js?v=4"></script>
+  <script defer src="assets/site.js?v=5"></script>
 </head>
 <body>
 <a class="skip-link" href="#overview">Skip to overview</a>
@@ -262,7 +262,7 @@
     </div>
     <div>
       <h3>(b) Spatial context</h3>
-      <p>After combining camera views in 3D, RayLift uses nearby surfaces as clues to what lies behind them.</p>
+      <p>To infer occupancy in occluded regions, RayLift propagates 3D features from near to far.</p>
     </div>
     <div>
       <h3>(c) Temporal context</h3>
@@ -274,35 +274,9 @@
 <section class="qualitative" id="scenes" aria-labelledby="scenes-title">
   <h2 id="scenes-title">Qualitative Results</h2>
   <div class="datasets" role="group" aria-label="Choose a dataset" hidden>
-    <button type="button" aria-controls="nuscenes" aria-pressed="true">Occ3D-nuScenes</button>
-    <button type="button" aria-controls="surroundocc" aria-pressed="false">SurroundOcc</button>
+    <button type="button" aria-controls="surroundocc" aria-pressed="true">SurroundOcc</button>
     <button type="button" aria-controls="waymo" aria-pressed="false">Occ3D-Waymo</button>
   </div>
-  <figure class="rl-teaser" id="nuscenes" aria-label="Predictions on Occ3D-nuScenes">
-    <figcaption class="rl-controls">
-      <div class="rl-choices" role="group" aria-label="Choose an Occ3D-nuScenes scene">
-        <button data-scene="truck-night" aria-pressed="true" type="button"><img src="assets/images/ray-truck-night-camera.webp" width="36" height="36" loading="lazy" alt="">Night traffic</button>
-        <button data-scene="truck" aria-pressed="false" type="button"><img src="assets/images/ray-truck-camera.webp" width="36" height="36" loading="lazy" alt="">Truck in traffic</button>
-        <button data-scene="parked" aria-pressed="false" type="button"><img src="assets/images/ray-parked-camera.webp" width="36" height="36" loading="lazy" alt="">Parked vehicles</button>
-        <button data-scene="motorcycle" aria-pressed="false" type="button"><img src="assets/images/ray-motorcycle-camera.webp" width="36" height="36" loading="lazy" alt="">Motorcycle</button>
-      </div>
-    </figcaption>
-    <div class="rl-views">
-      <div class="rl-photo">
-        <button class="rl-zoom" type="button" aria-label="Enlarge camera image"><img id="rl-camera" src="assets/images/ray-truck-night-camera.webp" alt="A silver car partially hides a blue truck at night." width="549" height="548" loading="lazy"></button>
-        <span class="rl-label">Camera image</span>
-      </div>
-      <div class="rl-base">
-        <button class="rl-zoom" type="button" aria-label="Enlarge ground truth"><img id="rl-reference" src="assets/images/ray-truck-night-gt.webp" alt="The marked ray crosses an orange car and a red truck." width="692" height="478" loading="lazy"></button>
-        <span class="rl-label">Ground truth</span>
-      </div>
-      <div class="rl-ours">
-        <button class="rl-zoom" type="button" aria-label="Enlarge RayLift prediction"><img id="rl-output" src="assets/images/ray-truck-night-raylift.webp" alt="RayLift predicts a car in orange and a truck in red." width="692" height="478" loading="lazy"></button>
-        <strong class="rl-label">RayLift</strong>
-      </div>
-      <p class="rl-annotation" id="rl-annotation" aria-live="polite">The purple ray crosses the car in orange and the truck behind it in red.</p>
-    </div>
-  </figure>
   <figure class="panorama" id="surroundocc" aria-label="SurroundOcc predictions">
     <div class="scene-picker" role="group" aria-label="Choose a SurroundOcc scene">
       <button type="button" data-src="assets/scenes/surroundocc-1.webp" data-alt="A truck at an intersection" aria-pressed="true">Scene 0331</button>
@@ -311,7 +285,6 @@
       <button type="button" data-src="assets/scenes/surroundocc-4.webp" data-alt="A tree-lined street" aria-pressed="false">Scene 0795</button>
     </div>
     <button class="rl-zoom" type="button" aria-label="Enlarge SurroundOcc scene 0331"><img src="assets/scenes/surroundocc-1.webp" width="1968" height="624" loading="lazy" alt="A truck at an intersection. Three camera views above ground truth and RayLift occupancy."></button>
-    <figcaption>The two 3D views show the same scene from above.</figcaption>
   </figure>
   <figure class="panorama" id="waymo" aria-label="Occ3D-Waymo predictions">
     <div class="scene-picker" role="group" aria-label="Choose an Occ3D-Waymo scene">
@@ -319,7 +292,7 @@
       <button type="button" data-src="assets/scenes/waymo-4.webp" data-alt="Pedestrians and a pickup truck" aria-pressed="false">Scene 073</button>
     </div>
     <button class="rl-zoom" type="button" aria-label="Enlarge Occ3D-Waymo scene 003"><img src="assets/scenes/waymo-2.webp" width="1968" height="642" loading="lazy" alt="A busy crosswalk. Three camera views above ground truth and RayLift occupancy."></button>
-    <figcaption>Both views show only the camera-visible region. <a href="https://arxiv.org/pdf/2612.26376#page=25">See all four Waymo scenes in Figure 7.</a></figcaption>
+    <figcaption>Both 3D views use the official camera visibility mask. <a href="https://arxiv.org/pdf/2612.26376#page=25">All four scenes in Figure 7</a></figcaption>
   </figure>
 </section>
 

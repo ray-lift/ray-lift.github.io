@@ -1,51 +1,6 @@
 (() => {
   'use strict';
-  const scenes = {
-    'truck-night': {
-      camera: 'A silver car partially hides a blue truck at night.',
-      gt: 'The labeled scene contains an orange car and a red truck.',
-      raylift: 'RayLift predicts a car in orange and a truck in red.',
-      reference: 'The purple ray crosses the car in orange and the truck behind it in red.'
-    },
-    truck: {
-      camera: 'A dark car partly hides a truck in traffic.',
-      gt: 'An orange car and a red truck lie along the selected ray.',
-      raylift: 'RayLift identifies the farther vehicle as a red truck.',
-      reference: 'The truck rises above the car, but the marked pixel shows only the car.'
-    },
-    parked: {
-      camera: 'The marked ray passes through vehicles parked along the curb.',
-      gt: 'A red truck sits among several orange cars near the curb.',
-      raylift: 'RayLift predicts a truck at the selected location.',
-      reference: 'The red truck sits between two orange cars along the curb.'
-    },
-    motorcycle: {
-      camera: 'A motorcycle is visible beyond the rear of a nearby car at night.',
-      gt: 'The labeled occupancy contains a motorcycle farther along the ray.',
-      raylift: 'RayLift distinguishes the pink motorcycle from the orange car.',
-      reference: 'The motorcycle appears in pink just beyond the orange car.'
-    }
-  };
   const $ = selector => document.querySelector(selector);
-  const teaser = $('.rl-teaser');
-  let scene = 'truck-night';
-  function refresh() {
-    const data = scenes[scene];
-    for (const [id,view] of [['camera','camera'], ['reference','gt'], ['output','raylift']]) {
-      const image = $('#rl-'+id);
-      const path = 'assets/images/ray-'+scene+'-'+view+'.webp';
-      if (image.getAttribute('src') !== path) image.src = path;
-      image.alt = data[view];
-    }
-    $('#rl-annotation').textContent = data.reference;
-    for (const b of teaser.querySelectorAll('[data-scene]')) b.setAttribute('aria-pressed',String(b.dataset.scene === scene));
-  }
-  teaser.addEventListener('click',e => {
-    const btn = e.target.closest('button');
-    if (!btn || !btn.dataset.scene) return;
-    scene = btn.dataset.scene;
-    refresh();
-  });
   // Each dataset retains the last scene the reader selected.
   const selector = $('.datasets');
   const datasets = [...selector.querySelectorAll('button')];
