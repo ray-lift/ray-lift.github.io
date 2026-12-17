@@ -196,3 +196,9 @@ footer{margin-top:35px;padding-top:20px;border-top:1px solid var(--rule);color:v
   .panorama[hidden],.rl-teaser[hidden]{display:block!important}
   figure,.citation-block,.rld{break-inside:avoid}
 }
+.context{gap:1.65rem 2.3rem}
+.context h3{font-size:1.16rem;letter-spacing:-.02em}
+.context p+p{margin-top:.65rem}
+@media(max-width:855px){
+  .context{grid-template-columns:1fr;gap:1.3rem;padding-top:0}
+}

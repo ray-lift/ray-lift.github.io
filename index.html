@@ -23,9 +23,9 @@
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.26376">
   <link rel="icon" href="assets/raylift.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/google-sans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=2">
-  <link rel="stylesheet" href="assets/player.css?v=2">
-  <script defer src="assets/player.js?v=2"></script>
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <link rel="stylesheet" href="assets/player.css?v=3">
+  <script defer src="assets/player.js?v=3"></script>
   <script defer src="assets/site.js?v=2"></script>
 </head>
 <body>
@@ -59,63 +59,168 @@
 </header>
 
 <section id="overview" aria-label="RayLift overview">
-  <svg aria-hidden="true" width="0" height="0" class="definitions">
+  <svg class="definitions" aria-hidden="true" width="0" height="0">
     <defs>
-      <g id="road" stroke-linejoin="round">
-        <path d="M14 120H331" stroke="#c5cdd8" stroke-width="1.4"/>
-        <g stroke="#44566f" stroke-width="1.6" fill="#edf2f8">
-          <path d="M54 106V94L58 87 77 82 92 65Q95 62 99 62H128L145 82 155 87 158 106Z"/>
-          <path d="M84 82L98 67H110V82ZM115 67H126L139 82H115Z" fill="#aec1d8" stroke="none"/>
-          <path d="M200 106V84L212 61H235V106ZM238 106V40H323V106Z"/>
-          <path d="M206 83L215 66H230V83Z" fill="#aec1d8" stroke="none"/>
-          <path d="M248 48V83M258 48V83M268 48V83M278 48V83M288 48V83M298 48V83M308 48V83" stroke="#d1dce8"/>
-        </g>
-        <g fill="#53637a" stroke="#f9fbff" stroke-width="2.6">
-          <circle cx="76" cy="108" r="11"/><circle cx="137" cy="108" r="11"/>
-          <circle cx="219" cy="108" r="11"/><circle cx="287" cy="108" r="11"/><circle cx="309" cy="108" r="11"/>
-        </g>
-        <path d="M24 95H267" stroke="#8432d5" stroke-width="2.5"/>
-        <path d="M105 103V138M267 103V138" stroke="#8293a7" stroke-dasharray="3 3"/>
-        <path d="M5 86H20V104H5ZM20 92L29 87V103L20 98Z" fill="#374a63"/>
+      <marker id="tip" markerWidth="7" markerHeight="7" refX="5.7" refY="3.5" orient="auto" viewBox="0 0 7 7">
+        <path d="M0 0L7 3.5 0 7 1.6 3.5Z" fill="#7d8fa8"/>
+      </marker>
+      <g id="side-car" stroke="#415570" stroke-width="1.6" stroke-linejoin="round">
+        <path fill="#eef3f9" d="M1 46V34L7 27 24 23 37 9Q40 6 45 6H73L90 24 102 29 105 46Z"/>
+        <path fill="#aac0d7" stroke="none" d="M32 23L44 10H56V23ZM61 10H71L83 23H61Z"/>
+        <path d="M7 31H17M94 31H101" stroke="white" stroke-width="3"/>
+        <g fill="#506179" stroke="#fff" stroke-width="2.5"><circle cx="22" cy="47" r="10.5"/><circle cx="85" cy="47" r="10.5"/></g>
+      </g>
+      <g id="side-truck" stroke="#415570" stroke-width="1.6" stroke-linejoin="round">
+        <path fill="#eef3f9" d="M2 56V35L15 12H39V56ZM42 56V1H118V56Z"/>
+        <path fill="#aac0d7" stroke="none" d="M9 33L18 17H33V33Z"/>
+        <path stroke="#cedce8" d="M51 7V42M61 7V42M71 7V42M81 7V42M91 7V42M101 7V42M111 7V42"/>
+        <g fill="#506179" stroke="white" stroke-width="2.5"><circle cx="21" cy="57" r="10.5"/><circle cx="84" cy="57" r="10.5"/><circle cx="106" cy="57" r="10.5"/></g>
+      </g>
+      <g id="input-feature">
+        <rect fill="#394f79" width="16" height="27" rx="2.5"/>
+        <rect fill="#7793b5" x="18" width="16" height="27" rx="2.5"/>
+        <rect fill="#4a648f" x="36" width="16" height="27" rx="2.5"/>
+        <rect fill="#acc0d5" x="54" width="16" height="27" rx="2.5"/>
+        <rect fill="#59749d" x="72" width="16" height="27" rx="2.5"/>
       </g>
     </defs>
   </svg>
   <div class="sequence">
     <figure class="story active" aria-label="Occlusion">
-      <h2>A car partly hides a truck</h2>
+      <h2>A car and a truck along one camera ray</h2>
       <div class="story-row">
       <div><img src="assets/images/ray-truck-camera.webp" width="549" height="548" alt="A car partly blocks the view of a truck. The purple marker identifies one pixel on the car."><span>Camera image</span></div>
       <div><img src="assets/images/ray-truck-gt.webp" width="692" height="456" alt="The purple line crosses the orange car and the red truck."><span>Ground truth</span></div>
       <div><img src="assets/images/ray-truck-alocc.webp" width="692" height="456" alt="ALOcc assigns the car label to both positions."><span>ALOcc</span></div>
       </div>
-      <figcaption>The car is orange and the truck is red. Along the purple line, ALOcc mistakes part of the truck for a car.</figcaption>
+      <figcaption>The marked pixel shows a car. Farther along the same ray, ALOcc labels part of the truck as a car too.</figcaption>
     </figure>
-    <figure class="story" aria-label="Lifting" aria-hidden="true">
-      <h2>How RayLift separates near and far objects</h2>
-      <div class="story-row">
-      <div><img src="assets/images/ray-truck-camera.webp" width="549" height="548" alt="A car partly blocks the view of a truck. The purple marker identifies one pixel on the car."><span>Camera image</span></div>
-      <div>
-        <svg viewBox="0 0 340 209" role="img" aria-label="The same pattern appears at both distances with different strength.">
-          <use href="#road"/>
-          <circle cx="105" cy="95" r="6" fill="#803fcb" stroke="white" stroke-width="2"/>
-          <circle cx="267" cy="95" r="6" fill="#803fcb" stroke="white" stroke-width="2"/>
-          <rect x="60" y="144" width="21" height="21" rx="3" fill="#7435c4" opacity="1"/><rect x="83" y="144" width="21" height="21" rx="3" fill="#9056d8" opacity="1"/><rect x="106" y="144" width="21" height="21" rx="3" fill="#b18ee3" opacity="1"/><rect x="129" y="144" width="21" height="21" rx="3" fill="#dbcbf5" opacity="1"/><rect x="222" y="144" width="21" height="21" rx="3" fill="#7435c4" opacity="0.6"/><rect x="245" y="144" width="21" height="21" rx="3" fill="#9056d8" opacity="0.6"/><rect x="268" y="144" width="21" height="21" rx="3" fill="#b18ee3" opacity="0.6"/><rect x="291" y="144" width="21" height="21" rx="3" fill="#dbcbf5" opacity="0.6"/>
-          <text x="105" y="188">Near</text><text x="267" y="188">Far</text>
+    <figure class="story lesson scalar" aria-label="Scalar lifting repeats one feature along the ray" aria-hidden="true">
+      <h2>Scalar lifting repeats one feature along the ray</h2>
+      <div class="lesson-row">
+      <div class="source-pixel">
+        <img src="assets/images/ray-truck-camera.webp" width="549" height="548" alt="The marked pixel on the car determines the viewing ray.">
+        <span>Selected pixel</span>
+      </div>
+        <svg class="lesson-chart" viewBox="0 0 642 250" role="img" aria-label="One image feature branches into two scaled copies for the car and the truck. The relative values inside the feature stay the same.">
+          <g class="connector">
+            <path d="M126 125H174Q192 125 192 107V68Q192 52 210 52H291"/>
+            <path d="M126 125H174Q192 125 192 143V182Q192 198 210 198H291"/>
+          </g>
+          <g class="feature-in">
+            <use href="#input-feature" x="23" y="111"/>
+            <text x="67" y="166">Image feature</text>
+          </g>
+          <g class="near-out">
+            <use href="#input-feature" transform="translate(311,35) scale(1.25)"/>
+            <text x="366" y="94">Scaled copy</text>
+            <use href="#side-car" x="492" y="21"/>
+            <text x="544" y="102">Near</text>
+          </g>
+          <g class="far-out">
+            <use href="#input-feature" transform="translate(311,181) scale(1.25)" opacity=".47"/>
+            <text x="366" y="239">Scaled copy</text>
+            <use href="#side-truck" x="484" y="155"/>
+            <text x="544" y="246">Far</text>
+          </g>
+          <path d="M258 125H626" stroke="#dbe2e9"/>
         </svg>
-        <span>Standard lifting</span>
       </div>
-      <div>
-        <svg viewBox="0 0 340 209" role="img" aria-label="The feature pattern changes between the two distances.">
-          <use href="#road"/>
-          <circle cx="105" cy="95" r="6" fill="#803fcb" stroke="white" stroke-width="2"/>
-          <circle cx="267" cy="95" r="6" fill="#1975db" stroke="white" stroke-width="2"/>
-          <rect x="60" y="144" width="21" height="21" rx="3" fill="#7435c4" opacity="1"/><rect x="83" y="144" width="21" height="21" rx="3" fill="#9056d8" opacity="1"/><rect x="106" y="144" width="21" height="21" rx="3" fill="#b18ee3" opacity="1"/><rect x="129" y="144" width="21" height="21" rx="3" fill="#dbcbf5" opacity="1"/><rect x="222" y="144" width="21" height="21" rx="3" fill="#bce4ff" opacity="1"/><rect x="245" y="144" width="21" height="21" rx="3" fill="#7bcafa" opacity="1"/><rect x="268" y="144" width="21" height="21" rx="3" fill="#3c95ed" opacity="1"/><rect x="291" y="144" width="21" height="21" rx="3" fill="#2365c9" opacity="1"/>
-          <text x="105" y="188">Near</text><text x="267" y="188">Far</text>
+      <figcaption>Lifting assigns image features to 3D locations. Standard lifting changes only the strength of one feature, so both depths receive the same pattern.</figcaption>
+    </figure>
+    <figure class="story lesson multi" aria-label="Multi-feature lifting gives each depth its own mixture" aria-hidden="true">
+      <h2>Multi-feature lifting gives each depth its own mixture</h2>
+      <div class="lesson-row">
+      <div class="source-pixel">
+        <img src="assets/images/ray-truck-camera.webp" width="549" height="548" alt="The marked pixel on the car determines the viewing ray.">
+        <span>Selected pixel</span>
+      </div>
+        <svg class="lesson-chart" viewBox="0 0 642 250" role="img" aria-label="Three learned heads transform one image feature. The near location combines mostly head A with some B and a little C. The far location combines mostly C with some B and a little A.">
+          <g class="feature-in">
+            <use href="#input-feature" x="13" y="111"/>
+            <text x="57" y="161">Image</text><text x="57" y="182">feature</text>
+          </g>
+          <g class="connector">
+            <path d="M107 125C131 125 105 41 134 41"/>
+            <path d="M107 125H134"/>
+            <path d="M107 125C131 125 105 209 134 209"/>
+          </g>
+          <g class="head head-0">
+            <text x="172" y="47">Head A</text>
+            <rect x="218" y="29" width="15" height="24" rx="2.4" fill="#e9684d" opacity="1"/><rect x="235" y="29" width="15" height="24" rx="2.4" fill="#e9684d" opacity="0.67"/><rect x="252" y="29" width="15" height="24" rx="2.4" fill="#e9684d" opacity="0.84"/><rect x="269" y="29" width="15" height="24" rx="2.4" fill="#e9684d" opacity="0.47"/>
+          </g>
+          <g class="head head-1">
+            <text x="172" y="131">Head B</text>
+            <rect x="218" y="113" width="15" height="24" rx="2.4" fill="#099f9a" opacity="0.56"/><rect x="235" y="113" width="15" height="24" rx="2.4" fill="#099f9a" opacity="1"/><rect x="252" y="113" width="15" height="24" rx="2.4" fill="#099f9a" opacity="0.74"/><rect x="269" y="113" width="15" height="24" rx="2.4" fill="#099f9a" opacity="0.91"/>
+          </g>
+          <g class="head head-2">
+            <text x="172" y="215">Head C</text>
+            <rect x="218" y="197" width="15" height="24" rx="2.4" fill="#7760c7" opacity="0.8"/><rect x="235" y="197" width="15" height="24" rx="2.4" fill="#7760c7" opacity="0.48"/><rect x="252" y="197" width="15" height="24" rx="2.4" fill="#7760c7" opacity="0.69"/><rect x="269" y="197" width="15" height="24" rx="2.4" fill="#7760c7" opacity="1"/>
+          </g>
+          <g class="routes">
+            <path d="M292 35 C350 35 371 43 425 43" stroke="#e9684d" stroke-width="10.44"/>
+            <path d="M292 47 C350 47 371 183 425 183" stroke="#e9684d" stroke-width="1.16"/>
+            <path d="M292 119 C350 119 371 55 425 55" stroke="#099f9a" stroke-width="5.8"/>
+            <path d="M292 131 C350 131 371 195 425 195" stroke="#099f9a" stroke-width="5.8"/>
+            <path d="M292 203 C350 203 371 67 425 67" stroke="#7760c7" stroke-width="1.16"/>
+            <path d="M292 215 C350 215 371 207 425 207" stroke="#7760c7" stroke-width="10.44"/>
+          </g>
+          <g class="near-out">
+            <rect x="441" y="40" width="107" height="30" fill="#e9684d" rx="2"/>
+            <rect x="549" y="40" width="59" height="30" fill="#099f9a" rx="2"/>
+            <rect x="609" y="40" width="11" height="30" fill="#7760c7" rx="2"/>
+            <text x="531" y="98">Near mixture</text>
+          </g>
+          <g class="far-out">
+            <rect x="441" y="180" width="11" height="30" fill="#e9684d" rx="2"/>
+            <rect x="453" y="180" width="59" height="30" fill="#099f9a" rx="2"/>
+            <rect x="513" y="180" width="107" height="30" fill="#7760c7" rx="2"/>
+            <text x="531" y="238">Far mixture</text>
+          </g>
         </svg>
-        <span>RayLift</span>
       </div>
+      <figcaption>RayLift transforms one image feature into several features called heads. In this illustration, head A contributes most at the car’s depth and head C at the truck’s depth.</figcaption>
+    </figure>
+    <figure class="story lesson transport" aria-label="How RayLift chooses the mixture" aria-hidden="true">
+      <h2>How RayLift chooses the mixture</h2>
+      <div class="lesson-row">
+      <div class="source-pixel">
+        <img src="assets/images/ray-truck-camera.webp" width="549" height="548" alt="The marked pixel on the car determines the viewing ray.">
+        <span>Selected pixel</span>
       </div>
-      <figcaption>Standard lifting scales the same image feature at every depth. RayLift mixes several features differently at each depth.</figcaption>
+        <svg class="lesson-chart" viewBox="0 0 642 250" role="img" aria-label="Image appearance and predicted scene geometry guide optimal transport. It balances head use across the ray and can favor different heads at different distances.">
+          <g class="feature-in">
+            <use href="#input-feature" x="30" y="39"/>
+            <text x="74" y="95">Image features</text>
+            <path d="M13 202H138" stroke="#91a3b8" stroke-width="1.5"/>
+            <path d="M16 199H24V196H32V188H40V164H48V143H56V155H64V177H72V191H80V196H88V194H96V183H104V165H112V178H120V195H129V200Z" fill="#829ec0"/>
+            <text x="74" y="227">Depth estimate</text>
+          </g>
+          <g class="connector">
+            <path d="M148 55C185 55 160 107 205 107"/>
+            <path d="M148 186C185 186 160 139 205 139"/>
+            <path d="M374 107C403 107 391 54 429 54"/>
+            <path d="M374 139C403 139 391 195 429 195"/>
+          </g>
+          <g class="routing-box">
+            <rect x="213" y="81" width="154" height="84" rx="10" fill="#eef4fb" stroke="#bdcee4"/>
+            <text x="290" y="118">Optimal</text><text x="290" y="141">transport</text>
+          </g>
+          <g class="near-out">
+            <rect x="441" y="40" width="107" height="30" fill="#e9684d" rx="2"/>
+            <rect x="549" y="40" width="59" height="30" fill="#099f9a" rx="2"/>
+            <rect x="609" y="40" width="11" height="30" fill="#7760c7" rx="2"/>
+            <text x="531" y="98">Near mixture</text>
+          </g>
+          <g class="far-out">
+            <rect x="441" y="180" width="11" height="30" fill="#e9684d" rx="2"/>
+            <rect x="453" y="180" width="59" height="30" fill="#099f9a" rx="2"/>
+            <rect x="513" y="180" width="107" height="30" fill="#7760c7" rx="2"/>
+            <text x="531" y="238">Far mixture</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>RayLift uses the image and predicted geometry to match heads to depths. Optimal transport chooses the mixtures together, balancing the use of each head across the ray.</figcaption>
     </figure>
     <figure class="story" aria-label="Prediction" aria-hidden="true">
       <h2>RayLift distinguishes the truck behind the car</h2>
@@ -124,7 +229,7 @@
       <div><img src="assets/images/ray-truck-alocc.webp" width="692" height="456" alt="ALOcc assigns the car label to both positions."><span>ALOcc</span></div>
       <div><img src="assets/images/ray-truck-raylift.webp" width="692" height="456" alt="RayLift predicts a car nearby and a truck farther away."><span>RayLift</span></div>
       </div>
-      <figcaption>Along the same line of sight, RayLift identifies the nearby car in orange and the farther truck in red.</figcaption>
+      <figcaption>RayLift combines the lifted features with information from nearby regions and earlier frames. It identifies the car in orange and the truck behind it in red.</figcaption>
     </figure>
   </div>
   <div class="story-controls" hidden>
@@ -140,8 +245,9 @@
 
 <section class="paper-abstract" id="abstract" aria-labelledby="abstract-title">
   <h2 id="abstract-title">Abstract</h2>
-  <p>To understand a street in 3D, a camera-based system needs to infer what lies behind the surfaces it can see. A single line of sight can pass through a car in front and a truck farther away. Many methods assign scaled copies of the same image feature to both positions, making the two vehicles harder to distinguish.</p>
-  <p>RayLift learns several features for each image location and combines them differently at each depth. It also uses nearby objects and earlier camera views to infer what is hidden. RayLift improves occupancy prediction on Occ3D-nuScenes, SurroundOcc and Occ3D-Waymo.</p>
+  <p>Camera-based 3D semantic occupancy prediction requires inferring geometry and semantics behind visible surfaces, where foreground and occluded objects may belong to different classes along the same camera ray. Standard Lift-Splat-Shoot lifts 2D image features into 3D by assigning scalar-weighted copies along each ray, yielding a per-ray representation of rank at most one. Our analysis shows that, if scalar weighting alone provides insufficient feature separation across depths, the model requires additional variation from surrounding rays to confidently distinguish different semantic classes.</p>
+  <p>We introduce RayLift, which relaxes the rank-one restriction by learning multiple feature heads per ray and using geometry-conditioned optimal transport routing to form depth-dependent feature mixtures before voxel aggregation. Near-to-far spatial propagation and visibility-conditioned temporal fusion additionally support occupancy inference in occluded regions.</p>
+  <p>Experiments on Occ3D-nuScenes, SurroundOcc, and Occ3D-Waymo demonstrate consistent improvements. Notably, RayLift achieves <strong>45.4 RayIoU</strong> on Occ3D-nuScenes and <strong>36.6 mIoU</strong> on Occ3D-Waymo, exceeding ALOcc by 1.7 and 6.5 points, respectively.</p>
 </section>
 
 <section class="method" id="method" aria-labelledby="method-title">
@@ -151,12 +257,22 @@
   </figure>
   <div class="context">
     <div>
-      <h3>From images to 3D</h3>
-      <p>For each pixel, RayLift estimates where objects might lie along the viewing ray. It uses these depth estimates to decide which image features to emphasize at each distance. It then combines evidence from all cameras that cover the same 3D location.</p>
+      <h3>Multi-feature lifting</h3>
+      <p>Standard lifting scales one image feature along a camera ray. Its strength can change with depth, but the pattern across its channels stays the same. This is the rank-one constraint.</p>
+      <p>RayLift applies several learned transformations to the same image feature. Each produces a feature head. The figure shows three heads for clarity. We use eight on Occ3D-nuScenes. Mixing them in different proportions lets RayLift represent a car and a truck at different depths, even when both depths receive the same total weight.</p>
     </div>
     <div>
-      <h3>Inferring what is hidden</h3>
-      <p>The car in front tells us which parts of the road are blocked from view. An earlier frame may show the truck before the car moved in front of it. RayLift uses both clues, keeping track of which regions were visible in each frame.</p>
+      <h3>Geometry-conditioned optimal transport</h3>
+      <p>RayLift uses image content and predicted geometry to score how well each head fits each depth. Choosing weights independently could favor the same head everywhere. Optimal transport balances how much each head contributes across the whole ray while allowing individual depths to favor different heads.</p>
+      <p>During training, RayLift predicts object classes at labeled depths before pooling features into voxels. This encourages the mixtures to capture differences between objects.</p>
+    </div>
+    <div>
+      <h3>Causal ray-radial convolution</h3>
+      <p>Once the cameras’ features are combined in a 3D grid, RayLift groups locations by their angle and distance from the vehicle. It passes information from nearer locations to farther ones, so a visible surface can help explain what it hides.</p>
+    </div>
+    <div>
+      <h3>Visibility-conditioned temporal fusion</h3>
+      <p>A truck hidden behind a car now may have been visible earlier. RayLift estimates which regions each frame could see. It aligns earlier features and their visibility estimates with the current view, letting the model distinguish a clear view from an obstructed one.</p>
     </div>
   </div>
 </section>

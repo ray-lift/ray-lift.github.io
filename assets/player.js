@@ -6,7 +6,7 @@
   const button = controls.querySelector('button');
   const progress = controls.querySelector('.progress i');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const durations = [5200, 6700, 5200];
+  const durations = [5200, 6700, 7800, 8000, 6500];
   const duration = durations.reduce((sum,value) => sum + value, 0);
   let position = 0;
   let playing = !reduced.matches;
@@ -36,6 +36,7 @@
     cancelAnimationFrame(request);
     last = null;
     button.classList.toggle('paused', !playing);
+    overview.classList.toggle('paused', !playing || !visible || document.hidden);
     button.title = playing ? 'Pause overview' : 'Play overview';
     button.setAttribute('aria-label', button.title);
     render();

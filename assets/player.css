@@ -47,3 +47,34 @@
   .story-controls,.story:not(:last-child){display:none}
   .story:last-child{visibility:visible;opacity:1}
 }
+
+/* Keep the source pixel stationary as its feature is lifted. */
+.lesson-row{display:grid;grid-template-columns:1fr calc((100% - 2 * clamp(10px,1.7vw,20px)) * .743326 + clamp(10px,1.7vw,20px));gap:clamp(10px,1.7vw,20px);align-items:center}
+.source-pixel{min-width:0;text-align:center}
+.source-pixel img{width:100%;aspect-ratio:1;border-radius:5px}
+.source-pixel span{display:block;font-weight:550;line-height:1.35;color:var(--ink);margin-top:10px;font-size:1rem}
+.lesson-chart{width:100%;height:auto;overflow:visible}
+.lesson-chart text{font-size:17px;font-weight:500;text-anchor:middle;fill:#273c57}
+.lesson-chart .connector{fill:none;stroke:#7d8fa8;stroke-width:1.8;marker-end:url(#tip)}
+.lesson-chart .routes{fill:none;opacity:.85}
+.lesson-chart .routing-box text{fill:#244d88;font-weight:600}
+@media(prefers-reduced-motion:no-preference){
+  .active .feature-in{animation:reveal .34s ease-out both}
+  .active .head-0,.active .routing-box{animation:reveal .38s .24s both}
+  .active .head-1{animation:reveal .38s .38s both}
+  .active .head-2{animation:reveal .38s .52s both}
+  .active .routes{animation:route .7s .65s both}
+  .active .near-out{animation:reveal .36s .62s both}
+  .active .far-out{animation:reveal .36s .87s both}
+  .multi.active .near-out{animation-delay:1.18s}
+  .multi.active .far-out{animation-delay:1.41s}
+  #overview.paused *{animation:none!important}
+}
+@keyframes route{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(max-width:680px){
+  .lesson-row{grid-template-columns:minmax(0,1fr);gap:10px}
+  .source-pixel{width:min(51%,192px);justify-self:center}
+  .source-pixel span{display:none}
+  .lesson-chart{max-width:510px;margin:auto}
+  .lesson-chart text{font-size:19px}
+}
