@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RayLift: Beyond Rank-One Lifting for 3D Occupancy Prediction</title>
+  <meta name="description" content="RayLift learns a different mixture of image features at each depth along a camera ray, helping a 3D occupancy model distinguish objects that overlap in the image.">
+  <link rel="canonical" href="https://ray-lift.github.io/">
+  <meta property="og:title" content="RayLift: Beyond Rank-One Lifting for 3D Occupancy Prediction">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="See how RayLift distinguishes a car from a truck behind it, then explore results on Occ3D-nuScenes, SurroundOcc and Occ3D-Waymo.">
+  <meta property="og:url" content="https://ray-lift.github.io/">
+  <meta property="og:image" content="https://ray-lift.github.io/assets/video/overview-wide.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="RayLift: Beyond Rank-One Lifting for 3D Occupancy Prediction">
+  <meta name="citation_author" content="Hongjung Lee">
+  <meta name="citation_author" content="Jaewon Lee">
+  <meta name="citation_author" content="Jihong Park">
+  <meta name="citation_author" content="Jeongwoo Oh">
+  <meta name="citation_author" content="Songhwai Oh">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_arxiv_id" content="2612.26376">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.26376">
+  <link rel="icon" href="assets/raylift.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/google-sans-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/player.css">
+  <link rel="stylesheet" href="assets/demo.css">
+  <script defer src="assets/player.js"></script>
+  <script defer src="assets/demo.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#overview">Skip to overview</a>
+<main class="page" id="top">
+<header class="hero">
+  <h1><strong><img src="assets/raylift.svg" alt="" width="42" height="42">RayLift</strong>: Beyond <span class="keep">Rank-One</span> Lifting <span class="title-ending">for 3D Occupancy Prediction</span></h1>
+  <div class="authors" aria-label="Authors">
+    <span class="author-block"><a href="https://hong753.github.io/">Hongjung Lee</a><sup>1,3</sup>,</span>
+    <span class="author-block"><a href="https://rllab.snu.ac.kr/people/jaewon-lee">Jaewon Lee</a><sup>1,3</sup>,</span>
+    <span class="author-block">Jihong Park<sup>2,3</sup>,</span>
+    <span class="author-block"><a href="https://rllab.snu.ac.kr/people/jeong-woo-oh">Jeongwoo Oh</a><sup>1,3</sup>,</span>
+    <span class="author-block"><a href="https://rllab.snu.ac.kr/people/songhwai-oh">Songhwai Oh</a><sup>1,3</sup></span>
+  </div>
+  <p class="affiliations"><span><sup>1</sup>Seoul National University</span> <span><sup>2</sup>Hanyang University</span> <span><sup>3</sup>Sequor Robotics</span></p>
+  <p class="venue">Under review</p>
+  <nav class="hero-actions" aria-label="Paper resources">
+    <a class="resource-link" href="https://arxiv.org/abs/2612.26376">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M5.5 2.5h8l5 5v14h-13z M13.5 2.5v5h5 M8.5 12h7 M8.5 16h5"/>
+      </svg>
+      Paper
+    </a>
+    <a class="resource-link" href="#BibTeX">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="currentColor">
+        <path d="M10.5 4.5C5.7 5.5 2.8 9 2.8 13.7v5.1h7.5v-7.5H6.5c.4-2.1 1.9-3.8 4.8-4.7z M21.1 4.5c-4.8 1-7.7 4.5-7.7 9.2v5.1h7.5v-7.5h-3.8c.4-2.1 1.9-3.8 4.8-4.7z"/>
+      </svg>
+      BibTeX
+    </a>
+  </nav>
+</header>
+
+<figure class="pv-figure" id="overview" aria-label="RayLift overview" data-chapters="[[0, 3.72, &quot;One ray&quot;, &quot;Two depths on one ray&quot;, &quot;The marked camera ray passes through a car and the truck partly hidden behind it.&quot;], [4.85, 8.94, &quot;Scalar lifting&quot;, &quot;Scalar lifting&quot;, &quot;Standard lifting scales the same feature at every depth. The resulting vectors all lie on one line.&quot;], [9.65, 15.83, &quot;RayLift&quot;, &quot;Multi-feature lifting&quot;, &quot;RayLift mixes several learned features in different proportions at each depth along the ray.&quot;], [17.55, 21.5, &quot;Prediction&quot;, &quot;Occupancy prediction&quot;, &quot;ALOcc predicts a car at both depths. RayLift identifies the truck behind the car.&quot;]]">
+  <div class="pv-stage">
+    <video class="pv-film" width="1920" height="800" muted playsinline controls preload="metadata"
+           poster="assets/video/overview-wide.webp" aria-label="RayLift method animation" aria-describedby="pv-caption">
+      <source media="(max-width:640px)" src="assets/video/overview-mobile.mp4" type="video/mp4">
+      <source src="assets/video/overview-wide.mp4" type="video/mp4">
+      <a href="assets/video/overview-wide.mp4">Watch the RayLift overview</a>
+    </video>
+    <div id="pv-caption"><p>The marked camera ray passes through a car and the truck partly hidden behind it.</p></div>
+    <div class="pv-controls" hidden>
+      <button type="button" class="pv-icon pv-play" aria-label="Play overview" title="Play overview">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <path class="pv-start" d="M6 4.4a.8.8 0 0 1 1.2-.7l13 7.6a.8.8 0 0 1 0 1.4l-13 7.6a.8.8 0 0 1-1.2-.7z"/>
+          <path class="pv-pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+        </svg>
+      </button>
+      <div class="pv-chapters" role="group" aria-label="Overview chapters"></div>
+      <span class="pv-time" aria-hidden="true">0:00 / 0:24</span>
+      <button class="pv-icon pv-full" type="button" aria-label="Full screen" title="Full screen">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg>
+      </button>
+      <input class="pv-seek" type="range" min="0" max="24" value="0" step="0.01" aria-label="Overview playback position">
+    </div>
+    <p class="pv-error" role="status" hidden>Video unavailable. <a href="assets/video/overview-wide.mp4">Open the MP4</a></p>
+  </div>
+</figure>
+
+<section class="paper-abstract" id="abstract" aria-labelledby="abstract-title">
+  <h2 id="abstract-title">Abstract</h2>
+  <p>Camera-based 3D semantic occupancy prediction requires inferring geometry and semantics behind visible surfaces, where foreground and occluded objects may belong to different classes along the same camera ray. Standard Lift-Splat-Shoot lifts 2D image features into 3D by assigning scalar-weighted copies along each ray, yielding a per-ray representation of rank at most one. Our analysis shows that, if scalar weighting alone provides insufficient feature separation across depths, the model requires additional variation from surrounding rays to confidently distinguish different semantic classes.</p>
+  <p>We introduce RayLift, which relaxes the rank-one restriction by learning multiple feature heads per ray and using geometry-conditioned optimal transport routing to form depth-dependent feature mixtures before voxel aggregation. Near-to-far spatial propagation and visibility-conditioned temporal fusion additionally support occupancy inference in occluded regions.</p>
+  <p>Experiments on Occ3D-nuScenes, SurroundOcc, and Occ3D-Waymo demonstrate consistent improvements. Notably, RayLift achieves <strong>45.4 RayIoU</strong> on Occ3D-nuScenes and <strong>36.6 mIoU</strong> on Occ3D-Waymo, exceeding ALOcc by 1.7 and 6.5 points, respectively.</p>
+</section>
+
+<section class="method" id="method" aria-labelledby="method-title">
+  <h2 id="method-title">Method</h2>
+  <figure>
+    <button class="rl-zoom" type="button" aria-label="Enlarge the RayLift architecture"><img src="assets/images/pipeline.webp" alt="RayLift transforms surround-view image features into depth-dependent mixtures, aggregates them into voxels, then uses spatial and temporal context to predict semantic occupancy." width="1886" height="796" loading="lazy"></button>
+    <figcaption>RayLift first assigns features to depths along each camera ray. After voxel aggregation, it brings in evidence from nearer regions and earlier frames to infer what lies behind visible surfaces.</figcaption>
+  </figure>
+  <section class="rld" aria-labelledby="rld-title">
+  <div class="rld-intro">
+    <h3 id="rld-title">Multi-feature lifting</h3>
+    <p>Scalar lifting scales one image feature along a ray, so all lifted vectors lie on a single line. RayLift learns several feature heads and uses geometry-conditioned optimal transport to mix them differently at each depth.</p>
+    <math display="block" aria-label="At depth d, the lifted feature equals the lifting mass times a weighted sum of the feature heads.">
+      <msub><mi mathvariant="bold">L</mi><mi>d</mi></msub><mo>=</mo>
+      <msub><mi>σ</mi><mi>d</mi></msub>
+      <munderover><mo>∑</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mi>G</mi></munderover>
+      <mi>p</mi><mo>(</mo><mi>g</mi><mo>∣</mo><mi>d</mi><mo>)</mo>
+      <msup><mi mathvariant="bold">F</mi><mrow><mo>(</mo><mi>g</mi><mo>)</mo></mrow></msup>
+    </math>
+    <p>At depth <i>d</i>, the weights <i>p(g&thinsp;|&thinsp;d)</i> determine the share of each head in the mixture. The lifting mass <i>σ<sub>d</sub></i> scales the result.</p>
+  </div>
+  <div class="rld-drawing" hidden>
+    <div class="rld-plots" role="img" aria-label="Lifted vectors for two depths on a single ray">
+      <div><strong>Scalar lifting</strong><svg viewBox="0 0 190 138" aria-hidden="true"></svg><span>Rank 1</span></div>
+      <div><strong>RayLift</strong><svg viewBox="0 0 190 138" aria-hidden="true"></svg><span>Rank 2</span></div>
+    </div>
+    <div class="rld-adjust">
+      <span class="rld-near">Near <b>58%</b></span>
+      <input type="range" aria-label="Share of lifting mass at the near depth" min="30" max="70" step="1" value="58" aria-describedby="rld-help">
+      <span class="rld-far">Far <b>42%</b></span>
+    </div>
+    <p id="rld-help">Move the slider to redistribute lifting mass along the ray.</p>
+  </div>
+  <div class="rld-values" hidden>
+    <table aria-label="RayLift routing weights by depth">
+      <thead><tr><th scope="col">Depth</th><th scope="col">Head 1</th><th scope="col">Head 2</th><th scope="col">Head 3</th></tr></thead>
+      <tbody>
+        <tr class="rld-near"><th scope="row">Near</th><td></td><td></td><td></td></tr>
+        <tr class="rld-far"><th scope="row">Far</th><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="rld-note">Illustration with two feature channels, two depths and three heads. RayLift uses 88 depth bins and eight heads on Occ3D-nuScenes.</p>
+</section>
+  <div class="context">
+    <div>
+      <h3>Near-to-far spatial context</h3>
+      <p>A nearby surface can explain why a farther region is hard to see. RayLift resamples the voxel grid in polar coordinates and applies a causal convolution along the radial axis. This lets farther voxels use evidence from nearer ones. The model maps the result back to the original grid and adds it to the voxel features.</p>
+    </div>
+    <div>
+      <h3>Visibility across frames</h3>
+      <p>A truck hidden by a car now may have been visible a moment ago. RayLift estimates visibility from the predicted distribution of the first surface depth on each ray. It carries this cue with earlier voxel features as it aligns them to the current frame, so the model can account for what each camera could see at the time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="qualitative" id="scenes" aria-labelledby="scenes-title">
+  <h2 id="scenes-title">Qualitative Results</h2>
+  <div class="datasets" role="group" aria-label="Choose a dataset" hidden>
+    <button type="button" aria-controls="nuscenes" aria-pressed="true">Occ3D-nuScenes</button>
+    <button type="button" aria-controls="surroundocc" aria-pressed="false">SurroundOcc</button>
+    <button type="button" aria-controls="waymo" aria-pressed="false">Occ3D-Waymo</button>
+  </div>
+  <figure class="rl-teaser" id="nuscenes" aria-label="Predictions on Occ3D-nuScenes">
+    <figcaption class="rl-controls">
+      <div class="rl-choices" role="group" aria-label="Choose an Occ3D-nuScenes scene">
+        <button data-scene="truck-night" aria-pressed="true" type="button"><img src="assets/images/ray-truck-night-camera.webp" width="36" height="36" loading="lazy" alt="">Night traffic</button>
+        <button data-scene="truck" aria-pressed="false" type="button"><img src="assets/images/ray-truck-camera.webp" width="36" height="36" loading="lazy" alt="">Overpass</button>
+        <button data-scene="parked" aria-pressed="false" type="button"><img src="assets/images/ray-parked-camera.webp" width="36" height="36" loading="lazy" alt="">Parked cars</button>
+        <button data-scene="motorcycle" aria-pressed="false" type="button"><img src="assets/images/ray-motorcycle-camera.webp" width="36" height="36" loading="lazy" alt="">Motorcycle</button>
+      </div>
+    </figcaption>
+    <div class="rl-views">
+      <div class="rl-photo">
+        <button class="rl-zoom" type="button" aria-label="Enlarge camera image"><img id="rl-camera" src="assets/images/ray-truck-night-camera.webp" alt="A silver car partially hides a blue truck at night." width="549" height="548" loading="lazy"></button>
+        <span class="rl-label">Camera image</span>
+      </div>
+      <div class="rl-base">
+        <button class="rl-zoom" id="rl-base-zoom" type="button" aria-label="Enlarge ALOcc prediction"><img id="rl-baseline" src="assets/images/ray-truck-night-alocc.webp" alt="ALOcc labels both vehicles as cars." width="692" height="478" loading="lazy"></button>
+        <div class="rl-label rl-toggle" role="group" aria-label="Compare RayLift with">
+          <button type="button" data-method="alocc" aria-pressed="true">ALOcc</button><button type="button" data-method="gt" aria-pressed="false">Ground truth</button>
+        </div>
+      </div>
+      <div class="rl-ours">
+        <button class="rl-zoom" type="button" aria-label="Enlarge RayLift prediction"><img id="rl-output" src="assets/images/ray-truck-night-raylift.webp" alt="RayLift predicts a car in orange and a truck in red." width="692" height="478" loading="lazy"></button>
+        <strong class="rl-label">RayLift</strong>
+      </div>
+      <p class="rl-annotation" id="rl-annotation" aria-live="polite">The marked ray crosses a car and a truck behind it. ALOcc labels both as cars. RayLift identifies the truck.</p>
+    </div>
+  </figure>
+  <figure class="panorama" id="surroundocc" aria-label="SurroundOcc predictions">
+    <div class="scene-picker" role="group" aria-label="Choose a SurroundOcc scene">
+      <button type="button" data-src="assets/scenes/surroundocc-1.webp" data-alt="A truck at an intersection" aria-pressed="true">Scene 0331</button>
+      <button type="button" data-src="assets/scenes/surroundocc-2.webp" data-alt="An urban street" aria-pressed="false">Scene 0557</button>
+      <button type="button" data-src="assets/scenes/surroundocc-3.webp" data-alt="A queue of vehicles" aria-pressed="false">Scene 0794</button>
+      <button type="button" data-src="assets/scenes/surroundocc-4.webp" data-alt="A tree-lined street" aria-pressed="false">Scene 0795</button>
+    </div>
+    <button class="rl-zoom" type="button" aria-label="Enlarge SurroundOcc scene 0331"><img src="assets/scenes/surroundocc-1.webp" width="1968" height="624" loading="lazy" alt="A truck at an intersection. Three camera views above ground truth and RayLift occupancy."></button>
+    <figcaption>The front-left, front and front-right cameras show the scene from the vehicle. The lower panels compare ground truth (left) with RayLift (right) from an elevated viewpoint.</figcaption>
+  </figure>
+  <figure class="panorama" id="waymo" aria-label="Occ3D-Waymo predictions">
+    <div class="scene-picker" role="group" aria-label="Choose an Occ3D-Waymo scene">
+      <button type="button" data-src="assets/scenes/waymo-2.webp" data-alt="A busy crosswalk" aria-pressed="true">Scene 003</button>
+      <button type="button" data-src="assets/scenes/waymo-4.webp" data-alt="Pedestrians and a pickup truck" aria-pressed="false">Scene 073</button>
+    </div>
+    <button class="rl-zoom" type="button" aria-label="Enlarge Occ3D-Waymo scene 003"><img src="assets/scenes/waymo-2.webp" width="1968" height="642" loading="lazy" alt="A busy crosswalk. Three camera views above ground truth and RayLift occupancy."></button>
+    <figcaption>The front-left, front and front-right cameras show the scene from the vehicle. The lower panels compare ground truth (left) with RayLift (right) from an elevated viewpoint. The comparison covers the official camera-visible region. <a href="https://arxiv.org/pdf/2612.26376#page=25">See all four Waymo scenes in Figure 7.</a></figcaption>
+  </figure>
+</section>
+
+<section class="results" id="results" aria-labelledby="results-title">
+  <h2 id="results-title">Quantitative Results</h2>
+  <figure>
+    <figcaption><h3>Occ3D-nuScenes</h3><p>Without camera-visible mask supervision, RayLift reaches <strong>45.4 RayIoU</strong> and <strong>39.2 mIoU</strong>, improving over ALOcc by 1.7 and 1.2 points, respectively.</p></figcaption>
+    <button class="rl-zoom" type="button" aria-label="Enlarge Occ3D-nuScenes results"><img src="assets/results/table-1.webp" width="2701" height="838" loading="lazy" alt="Table 1 from the paper comparing RayLift with other camera-based methods on Occ3D-nuScenes."></button>
+  </figure>
+  <figure>
+    <figcaption><h3>Occ3D-nuScenes with mask supervision</h3><p>With camera-visible mask supervision, RayLift achieves <strong>46.2 mIoU</strong> overall and <strong>39.7 mIoU</strong> on dynamic classes.</p></figcaption>
+    <button class="rl-zoom" type="button" aria-label="Enlarge Occ3D-nuScenes with mask supervision results"><img src="assets/results/table-7.webp" width="2618" height="1372" loading="lazy" alt="Table 7 from the paper comparing RayLift with other camera-based methods on Occ3D-nuScenes with mask supervision."></button>
+  </figure>
+  <figure>
+    <figcaption><h3>SurroundOcc</h3><p>RayLift achieves <strong>35.5 IoU</strong> for occupied voxels and <strong>24.3 mIoU</strong> for semantic occupancy.</p></figcaption>
+    <button class="rl-zoom" type="button" aria-label="Enlarge SurroundOcc results"><img src="assets/results/table-8.webp" width="2701" height="703" loading="lazy" alt="Table 8 from the paper comparing RayLift with other camera-based methods on SurroundOcc."></button>
+  </figure>
+  <figure>
+    <figcaption><h3>Occ3D-Waymo</h3><p>RayLift achieves <strong>36.58 mIoU</strong> across 14 classes, compared with 30.03 for ALOcc. This evaluation excludes the motorcycle class.</p></figcaption>
+    <button class="rl-zoom" type="button" aria-label="Enlarge Occ3D-Waymo results"><img src="assets/results/table-9.webp" width="2701" height="654" loading="lazy" alt="Table 9 from the paper comparing RayLift with other camera-based methods on Occ3D-Waymo."></button>
+  </figure>
+</section>
+
+<section id="bibtex" aria-labelledby="bibtex-title">
+  <h2 id="bibtex-title"><span id="BibTeX">BibTeX</span></h2>
+  <div class="citation-block">
+    <div class="citation-tools">
+      <span id="copy-status" role="status"></span>
+      <button class="copy-button" id="copy-bibtex" type="button" aria-controls="citation" aria-label="Copy BibTeX" title="Copy BibTeX">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <g class="copy-squares">
+            <rect x="8" y="8" width="13" height="13" rx="2"/>
+            <path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/>
+          </g>
+          <path class="copy-check" d="m5 12 4.5 4.5L19 7"/>
+        </svg>
+      </button>
+    </div>
+    <pre id="citation">@misc{lee2026raylift,
+    title         = {{RayLift}: Beyond Rank-One Lifting for {3D} Occupancy Prediction},
+    author        = {Hongjung Lee and Jaewon Lee and Jihong Park and Jeongwoo Oh and Songhwai Oh},
+    year          = {2026},
+    eprint        = {2612.26376},
+    archivePrefix = {arXiv},
+    primaryClass  = {cs.CV},
+    url           = {https://arxiv.org/abs/2612.26376}
+}</pre>
+  </div>
+</section>
+
+<footer>
+  <a href="https://arxiv.org/abs/2612.26376">arXiv:2612.26376</a> &nbsp;·&nbsp; <a href="#top">Back to top</a><br>
+  Layout adapted from <a href="https://gap3d.github.io/">GAP3D</a>, inspired by the <a href="https://research.nvidia.com/labs/sil/projects/neural-harmonic-textures/">Neural Harmonic Textures</a> and <a href="https://d4rt-paper.github.io/">D4RT</a> project pages.
+</footer>
+</main>
+<dialog class="rl-lightbox" aria-labelledby="rl-dialog-label">
+  <form method="dialog"><strong id="rl-dialog-label"></strong><a id="full-image" href="assets/images/pipeline.webp" target="_blank" rel="noopener">Full size</a><button type="submit" aria-label="Close enlarged image" autofocus><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></form>
+  <div id="rl-large"></div>
+</dialog>
+</body>
+</html>

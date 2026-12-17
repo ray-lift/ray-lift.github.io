@@ -1,0 +1,49 @@
+.rld {
+  --rld-near:#762fbc; --rld-far:#007b7b; --rld-muted:#566374;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+  grid-template-areas:"intro drawings" "weights drawings" "note note";
+  column-gap:clamp(24px,4vw,48px); row-gap:16px;
+  width:100%; max-width:940px; margin:2rem auto 0;
+  padding:1.7rem 0 0; border-top:1px solid #e0e5e9;
+}
+.rld [hidden]{display:none!important}
+.rld:not(.rld-live) {display:block}
+.rld .rld-intro {grid-area:intro}
+.rld .rld-intro h3 {font-size:1.23rem; line-height:1.3; margin:0 0 .6rem; color:#202124; font-weight:600}
+.rld .rld-intro p {margin:0; line-height:1.58}
+.rld .rld-intro math {font-size:1.19rem; margin:.75rem 0; color:#202124}
+.rld .rld-intro i {font:italic 1.075em 'Latin Modern Math',serif; color:#202124; white-space:nowrap}
+.rld .rld-intro sub {font-size:.75em; line-height:0}
+.rld .rld-drawing {grid-area:drawings; align-self:center; width:100%; max-width:510px; justify-self:center; font-variant-numeric:tabular-nums; text-align:center}
+.rld .rld-plots {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.rld .rld-plots strong {font-size:1rem; font-weight:600; color:#202124}
+.rld .rld-plots svg {display:block; width:100%; height:auto; margin:4px auto}
+.rld .rld-plots span {color:var(--rld-muted); font-size:.9rem}
+.rld .rld-near {color:var(--rld-near)}
+.rld .rld-far {color:var(--rld-far)}
+.rld .rld-adjust {display:flex; align-items:center; gap:12px; margin:1.1rem 0 0; font-size:15px}
+.rld .rld-adjust input {min-width:0; width:0; flex:1; height:38px; margin:0; cursor:pointer; accent-color:#1a73e8}
+.rld .rld-adjust input:focus-visible {outline:2px solid #1a73e8; outline-offset:2px; border-radius:4px}
+.rld .rld-adjust span,.rld .rld-adjust b {font-weight:600}
+.rld .rld-adjust span::before,.rld .rld-values tbody th::before {display:inline-block; content:""; width:15px; margin-right:5px; border-top:3px solid currentColor; vertical-align:.25em}
+.rld .rld-adjust .rld-far::before,.rld .rld-values .rld-far th::before {border-top-style:dashed}
+.rld #rld-help,.rld .rld-note {margin:0; line-height:1.45; color:var(--rld-muted); font-size:14px; text-align:center; text-wrap:pretty}
+.rld .rld-note {grid-area:note; font-size:13px; margin:.25rem 0 0}
+.rld:not(.rld-live) .rld-note {display:none}
+.rld .rld-values {grid-area:weights; width:100%; max-width:510px; justify-self:center}
+.rld .rld-values table {width:100%; border-spacing:0; border-collapse:collapse; margin:0; font-size:14px; line-height:1.45; font-variant-numeric:tabular-nums}
+.rld .rld-values th {font-weight:600}
+.rld .rld-values th,.rld .rld-values td {text-align:center; padding:5px 0; border:none}
+.rld .rld-values th:first-child {text-align:left}
+.rld .rld-values thead {color:#364354; border-bottom:1px solid #dfe4ea}
+.rld .rld-values td {font-weight:500; width:23%; background:linear-gradient(currentColor,currentColor) 50% 100% / var(--amount) 2px no-repeat}
+@media (max-width:760px){
+  .rld {grid-template-columns:100%;grid-template-areas:"intro" "drawings" "weights" "note"; row-gap:18px; margin-top:1.4rem; padding-top:1.4rem}
+  .rld .rld-adjust {margin-top:.65rem}
+  .rld .rld-intro h3 {font-size:1.15rem}
+}
+@media (max-width:420px){
+  .rld .rld-plots strong {font-size:15px}
+  .rld .rld-adjust {font-size:14px; gap:8px}
+  .rld .rld-values table {font-size:13px}
+}
