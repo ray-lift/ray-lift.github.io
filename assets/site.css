@@ -63,6 +63,12 @@ figcaption{font-size:1rem;line-height:1.6;color:var(--body)}
 .scene-picker{margin:1.25rem auto 1rem;gap:8px}
 .scene-picker button{border-radius:6px;border:1px solid var(--line);font-size:.92rem;font-weight:450}
 .scene-picker button[aria-pressed=true]{border-color:var(--blue)}
+.scene-films video{width:100%;aspect-ratio:16/9;cursor:pointer}
+.film-controls{display:flex;align-items:center;gap:12px;margin-top:.6rem;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.film-controls button,.film-controls a{display:grid;place-items:center;width:40px;height:40px;color:var(--ink);border-radius:50%}
+.film-controls button:hover,.film-controls a:hover{color:var(--blue);background:var(--tint)}
+.film-controls input{flex:1;min-width:0;height:32px;margin:0;accent-color:var(--blue);cursor:pointer}
+.film-controls button:not(.playing) .pause,.film-controls button.playing .play{display:none}
 .panorama figcaption{margin:1.1rem auto 0;max-width:810px;text-align:center;text-wrap:balance}
 .rl-zoom{display:block;width:100%;cursor:zoom-in;position:relative;isolation:isolate}
 .rl-zoom img{width:100%;height:auto;object-fit:contain}
@@ -122,11 +128,14 @@ footer{margin-top:35px;padding-top:20px;border-top:1px solid var(--rule);color:v
   .resource-link svg{width:16px;height:16px}
   .page>section{margin-top:2.1rem}
   h2{font-size:1.47rem}
-  .datasets{gap:6px;justify-content:center}
-  .datasets button{font-size:clamp(.75rem,3.55vw,.93rem);padding:.45rem .85rem;white-space:nowrap}
+  .datasets{gap:3px;justify-content:center}
+  .datasets button{font-size:clamp(.74rem,3.25vw,.93rem);padding:.45rem 1.85vw;white-space:nowrap}
   .scene-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .scene-picker button{padding:.4rem}
   .scene-picker{margin:1rem auto}
+  .scene-films .scene-picker{grid-template-columns:repeat(5,1fr);gap:5px}
+  .scene-films .scene-picker span{position:absolute;clip-path:inset(50%)}
+  .film-controls{gap:5px;font-size:.8rem;margin-top:0}
   .panorama figcaption{font-size:.92rem}
   .results figure{margin:1.4rem auto 2rem}
   .results figcaption{margin:0 0 .85rem}
@@ -143,7 +152,7 @@ footer{margin-top:35px;padding-top:20px;border-top:1px solid var(--rule);color:v
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{
   .page{padding:0}
-  .hero-actions,.datasets,.scene-picker,.copy-button,.skip-link{display:none!important}
-  .panorama[hidden]{display:block!important}
+  .hero-actions,.datasets,.scene-picker,.copy-button,.skip-link,.film-controls{display:none!important}
+  .panorama[hidden],.scene-films[hidden]{display:block!important}
   figure,.citation-block,.rld{break-inside:avoid}
 }

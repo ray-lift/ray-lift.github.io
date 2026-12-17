@@ -23,10 +23,10 @@
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.26376">
   <link rel="icon" href="assets/raylift.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/google-sans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=5">
+  <link rel="stylesheet" href="assets/site.css?v=6">
   <link rel="stylesheet" href="assets/player.css?v=3">
   <script defer src="assets/player.js?v=3"></script>
-  <script defer src="assets/site.js?v=5"></script>
+  <script defer src="assets/site.js?v=6"></script>
 </head>
 <body>
 <a class="skip-link" href="#overview">Skip to overview</a>
@@ -274,9 +274,33 @@
 <section class="qualitative" id="scenes" aria-labelledby="scenes-title">
   <h2 id="scenes-title">Qualitative Results</h2>
   <div class="datasets" role="group" aria-label="Choose a dataset" hidden>
-    <button type="button" aria-controls="surroundocc" aria-pressed="true">SurroundOcc</button>
+    <button type="button" aria-controls="nuscenes" aria-pressed="true">Occ3D-nuScenes</button>
+    <button type="button" aria-controls="surroundocc" aria-pressed="false">SurroundOcc</button>
     <button type="button" aria-controls="waymo" aria-pressed="false">Occ3D-Waymo</button>
   </div>
+  <figure class="scene-films" id="nuscenes" aria-label="Occ3D-nuScenes validation videos">
+    <div class="scene-picker" role="group" aria-label="Choose an Occ3D-nuScenes scene">
+      <button type="button" data-src="assets/scenes/scene-0012.mp4" aria-pressed="true"><span>Scene </span>0012</button>
+      <button type="button" data-src="assets/scenes/scene-0017.mp4" aria-pressed="false"><span>Scene </span>0017</button>
+      <button type="button" data-src="assets/scenes/scene-0036.mp4" aria-pressed="false"><span>Scene </span>0036</button>
+      <button type="button" data-src="assets/scenes/scene-0101.mp4" aria-pressed="false"><span>Scene </span>0101</button>
+      <button type="button" data-src="assets/scenes/scene-1059.mp4" aria-pressed="false"><span>Scene </span>1059</button>
+    </div>
+    <video width="1440" height="810" muted playsinline loop controls preload="none" aria-label="Occ3D-nuScenes scene 0012" aria-describedby="scene-description" poster="assets/scenes/scene-0012.webp" src="assets/scenes/scene-0012.mp4"></video>
+    <figcaption id="scene-description" class="visually-hidden">Three front camera views appear above the ground truth on the left and RayLift’s 3D occupancy prediction on the right.</figcaption>
+    <div class="film-controls" hidden>
+      <button type="button" aria-label="Play scene" title="Play scene">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+        </svg>
+      </button>
+      <input type="range" min="0" max="20" step="0.1" value="0" aria-label="Video position in seconds">
+      <span class="film-time">0:00 / 0:20</span>
+      <a href="assets/scenes/scene-0012.mp4" target="_blank" rel="noopener" title="Open video in a new tab" aria-label="Open video in a new tab">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"/></svg>
+      </a>
+    </div>
+  </figure>
   <figure class="panorama" id="surroundocc" aria-label="SurroundOcc predictions">
     <div class="scene-picker" role="group" aria-label="Choose a SurroundOcc scene">
       <button type="button" data-src="assets/scenes/surroundocc-1.webp" data-alt="A truck at an intersection" aria-pressed="true">Scene 0331</button>

@@ -15,6 +15,69 @@
   display(datasets[0]);
   selector.hidden = false;
 
+  for (const panel of document.querySelectorAll('.scene-films')) {
+    const video = panel.querySelector('video');
+    const choices = panel.querySelectorAll('[data-src]');
+    const controls = panel.querySelector('.film-controls');
+    const toggle = controls.querySelector('button');
+    const seek = controls.querySelector('input');
+    const time = controls.querySelector('.film-time');
+    const link = controls.querySelector('a');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let playing = !reduced.matches;
+    let visible = !('IntersectionObserver' in window);
+    const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2,'0');
+    function update() {
+      toggle.classList.toggle('playing', !video.paused);
+      toggle.title = video.paused ? 'Play scene' : 'Pause scene';
+      toggle.setAttribute('aria-label',toggle.title);
+      if (Number.isFinite(video.duration)) seek.max = video.duration;
+      seek.value = video.currentTime;
+      time.textContent = clock(video.currentTime) + ' / ' + clock(Number(seek.max));
+    }
+    function sync() {
+      if (playing && visible && !panel.hidden && !document.hidden) {
+        video.play().catch(err => {
+          if (err.name !== 'AbortError') { playing = false; update(); }
+        });
+      } else video.pause();
+    }
+    function togglePlay() {
+      playing = video.paused;
+      if (playing) visible = true;
+      sync();
+    }
+    for (const event of ['play','pause','timeupdate','loadedmetadata','emptied']) {
+      video.addEventListener(event, update);
+    }
+    toggle.addEventListener('click',togglePlay);
+    video.addEventListener('click',togglePlay);
+    seek.addEventListener('input',() => {
+      if (!video.readyState) video.preload = 'auto';
+      video.currentTime = Number(seek.value);
+    });
+    for (const choice of choices) choice.addEventListener('click',() => {
+      if (choice.getAttribute('aria-pressed') === 'true') return;
+      for (const item of choices) item.setAttribute('aria-pressed',String(item === choice));
+      video.setAttribute('aria-label','Occ3D-nuScenes ' + choice.textContent.toLowerCase());
+      video.poster = choice.dataset.src.replace(/\.mp4$/,'.webp');
+      video.src = link.href = choice.dataset.src;
+      sync();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      }).observe(video);
+    }
+    datasets.forEach(button => button.addEventListener('click',sync));
+    document.addEventListener('visibilitychange',sync);
+    reduced.addEventListener('change',() => { playing = !reduced.matches; sync(); });
+    video.controls = false;
+    controls.hidden = false;
+    sync();
+  }
+
   for (const panel of document.querySelectorAll('.panorama')) {
     const picture = panel.querySelector('img');
     const trigger = panel.querySelector('.rl-zoom');
