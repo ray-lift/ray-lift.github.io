@@ -1,4 +1,4 @@
-/* All three views reserve the same space, including when a caption wraps. */
+/* All scenes reserve the same space, including when a caption wraps. */
 .page #overview{margin: .65rem 0 0}
 .definitions{position:absolute}
 .sequence{display:grid}
@@ -25,8 +25,17 @@
 .story-controls button:hover{background:var(--tint);color:var(--blue)}
 .story-controls .play,.story-controls .paused .pause{display:none}
 .story-controls .paused .play{display:block}
-.progress{height:3px;flex:1;background:#e3eaf3;border-radius:4px;overflow:hidden}
-.progress i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.story-controls input{
+  flex:1;min-width:0;height:36px;margin:0;cursor:pointer;touch-action:none;
+  appearance:none;background:transparent;accent-color:var(--accent);
+  --track:linear-gradient(to right,var(--accent) var(--played,0%),#e3eaf3 var(--played,0%));
+}
+.story-controls input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--track)}
+.story-controls input::-moz-range-track{height:4px;border-radius:4px;background:var(--track)}
+.story-controls input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--accent)}
+.story-controls input::-moz-range-thumb{width:14px;height:14px;border:none;border-radius:50%;background:var(--accent)}
+.story-time{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.9rem;white-space:nowrap}
+@media(forced-colors:active){.story-controls input{appearance:auto}}
 #overview + .paper-abstract{margin-top:1.65rem}
 @supports not (grid-template-rows:subgrid){
   .story{display:block;grid-row:1}
@@ -68,7 +77,6 @@
   .active .far-out{animation:reveal .36s .87s both}
   .multi.active .near-out{animation-delay:1.18s}
   .multi.active .far-out{animation-delay:1.41s}
-  #overview.paused *{animation:none!important}
 }
 @keyframes route{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @media(max-width:680px){

@@ -24,8 +24,8 @@
   <link rel="icon" href="assets/raylift.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/google-sans-latin.woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css?v=8">
-  <link rel="stylesheet" href="assets/player.css?v=3">
-  <script defer src="assets/player.js?v=3"></script>
+  <link rel="stylesheet" href="assets/player.css?v=4">
+  <script defer src="assets/player.js?v=4"></script>
   <script defer src="assets/site.js?v=8"></script>
 </head>
 <body>
@@ -239,7 +239,8 @@
         <path class="play" d="M5 2L18 10 5 18Z"/>
       </svg>
     </button>
-    <div class="progress" aria-hidden="true"><i></i></div>
+    <input type="range" min="0" max="34.2" step="0.01" value="0" aria-label="Overview playback position">
+    <span class="story-time" aria-hidden="true">0:00 / 0:34</span>
   </div>
 </section>
 
