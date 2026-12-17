@@ -23,10 +23,10 @@
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.26376">
   <link rel="icon" href="assets/raylift.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/google-sans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=3">
+  <link rel="stylesheet" href="assets/site.css?v=4">
   <link rel="stylesheet" href="assets/player.css?v=3">
   <script defer src="assets/player.js?v=3"></script>
-  <script defer src="assets/site.js?v=2"></script>
+  <script defer src="assets/site.js?v=4"></script>
 </head>
 <body>
 <a class="skip-link" href="#overview">Skip to overview</a>
@@ -257,22 +257,16 @@
   </figure>
   <div class="context">
     <div>
-      <h3>Multi-feature lifting</h3>
-      <p>Standard lifting scales one image feature along a camera ray. Its strength can change with depth, but the pattern across its channels stays the same. This is the rank-one constraint.</p>
-      <p>RayLift applies several learned transformations to the same image feature. Each produces a feature head. The figure shows three heads for clarity. We use eight on Occ3D-nuScenes. Mixing them in different proportions lets RayLift represent a car and a truck at different depths, even when both depths receive the same total weight.</p>
+      <h3>(a) Multi-feature lifting</h3>
+      <p>RayLift learns several feature heads per pixel and uses predicted geometry to mix them differently at each depth.</p>
     </div>
     <div>
-      <h3>Geometry-conditioned optimal transport</h3>
-      <p>RayLift uses image content and predicted geometry to score how well each head fits each depth. Choosing weights independently could favor the same head everywhere. Optimal transport balances how much each head contributes across the whole ray while allowing individual depths to favor different heads.</p>
-      <p>During training, RayLift predicts object classes at labeled depths before pooling features into voxels. This encourages the mixtures to capture differences between objects.</p>
+      <h3>(b) Spatial context</h3>
+      <p>After combining camera views in 3D, RayLift uses nearby surfaces as clues to what lies behind them.</p>
     </div>
     <div>
-      <h3>Causal ray-radial convolution</h3>
-      <p>Once the cameras’ features are combined in a 3D grid, RayLift groups locations by their angle and distance from the vehicle. It passes information from nearer locations to farther ones, so a visible surface can help explain what it hides.</p>
-    </div>
-    <div>
-      <h3>Visibility-conditioned temporal fusion</h3>
-      <p>A truck hidden behind a car now may have been visible earlier. RayLift estimates which regions each frame could see. It aligns earlier features and their visibility estimates with the current view, letting the model distinguish a clear view from an obstructed one.</p>
+      <h3>(c) Temporal context</h3>
+      <p>RayLift estimates which regions were visible in earlier frames to help identify objects that are now hidden.</p>
     </div>
   </div>
 </section>
@@ -299,16 +293,14 @@
         <span class="rl-label">Camera image</span>
       </div>
       <div class="rl-base">
-        <button class="rl-zoom" id="rl-base-zoom" type="button" aria-label="Enlarge ALOcc prediction"><img id="rl-baseline" src="assets/images/ray-truck-night-alocc.webp" alt="ALOcc labels both vehicles as cars." width="692" height="478" loading="lazy"></button>
-        <div class="rl-label rl-toggle" role="group" aria-label="Compare RayLift with">
-          <button type="button" data-method="alocc" aria-pressed="true">ALOcc</button><button type="button" data-method="gt" aria-pressed="false">Ground truth</button>
-        </div>
+        <button class="rl-zoom" type="button" aria-label="Enlarge ground truth"><img id="rl-reference" src="assets/images/ray-truck-night-gt.webp" alt="The marked ray crosses an orange car and a red truck." width="692" height="478" loading="lazy"></button>
+        <span class="rl-label">Ground truth</span>
       </div>
       <div class="rl-ours">
         <button class="rl-zoom" type="button" aria-label="Enlarge RayLift prediction"><img id="rl-output" src="assets/images/ray-truck-night-raylift.webp" alt="RayLift predicts a car in orange and a truck in red." width="692" height="478" loading="lazy"></button>
         <strong class="rl-label">RayLift</strong>
       </div>
-      <p class="rl-annotation" id="rl-annotation" aria-live="polite">The car hides part of a truck. ALOcc labels both as cars along the purple line. RayLift distinguishes them.</p>
+      <p class="rl-annotation" id="rl-annotation" aria-live="polite">The purple ray crosses the car in orange and the truck behind it in red.</p>
     </div>
   </figure>
   <figure class="panorama" id="surroundocc" aria-label="SurroundOcc predictions">
@@ -319,7 +311,7 @@
       <button type="button" data-src="assets/scenes/surroundocc-4.webp" data-alt="A tree-lined street" aria-pressed="false">Scene 0795</button>
     </div>
     <button class="rl-zoom" type="button" aria-label="Enlarge SurroundOcc scene 0331"><img src="assets/scenes/surroundocc-1.webp" width="1968" height="624" loading="lazy" alt="A truck at an intersection. Three camera views above ground truth and RayLift occupancy."></button>
-    <figcaption>The three front cameras show the scene from the vehicle. Below, ground truth and RayLift show the same street from above.</figcaption>
+    <figcaption>The two 3D views show the same scene from above.</figcaption>
   </figure>
   <figure class="panorama" id="waymo" aria-label="Occ3D-Waymo predictions">
     <div class="scene-picker" role="group" aria-label="Choose an Occ3D-Waymo scene">
@@ -327,7 +319,7 @@
       <button type="button" data-src="assets/scenes/waymo-4.webp" data-alt="Pedestrians and a pickup truck" aria-pressed="false">Scene 073</button>
     </div>
     <button class="rl-zoom" type="button" aria-label="Enlarge Occ3D-Waymo scene 003"><img src="assets/scenes/waymo-2.webp" width="1968" height="642" loading="lazy" alt="A busy crosswalk. Three camera views above ground truth and RayLift occupancy."></button>
-    <figcaption>The three front cameras show the scene from the vehicle. Below, ground truth and RayLift show the same street from above. Only areas visible to the cameras are shown. <a href="https://arxiv.org/pdf/2612.26376#page=25">See all four Waymo scenes in Figure 7.</a></figcaption>
+    <figcaption>Both views show only the camera-visible region. <a href="https://arxiv.org/pdf/2612.26376#page=25">See all four Waymo scenes in Figure 7.</a></figcaption>
   </figure>
 </section>
 

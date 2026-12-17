@@ -3,59 +3,47 @@
   const scenes = {
     'truck-night': {
       camera: 'A silver car partially hides a blue truck at night.',
-      alocc: 'ALOcc labels both vehicles as cars.',
       gt: 'The labeled scene contains an orange car and a red truck.',
       raylift: 'RayLift predicts a car in orange and a truck in red.',
-      caption: 'The car hides part of a truck. ALOcc labels both as cars along the purple line. RayLift distinguishes them.',
-      reference: 'The labels show a car in orange and a truck in red. RayLift identifies both classes along the marked ray.'
+      reference: 'The purple ray crosses the car in orange and the truck behind it in red.'
     },
     truck: {
       camera: 'A dark car partly hides a truck in traffic.',
-      alocc: 'ALOcc extends the car label to the farther truck.',
       gt: 'An orange car and a red truck lie along the selected ray.',
       raylift: 'RayLift identifies the farther vehicle as a red truck.',
-      caption: 'The truck rises above the roof of the car. RayLift identifies the truck even where the car blocks it from view.',
-      reference: 'The purple line intersects two vehicle classes. RayLift recovers the truck label at the far end of the ray.'
+      reference: 'The truck rises above the car, but the marked pixel shows only the car.'
     },
     parked: {
       camera: 'The marked ray passes through vehicles parked along the curb.',
-      alocc: 'ALOcc recognizes part of a truck but labels the point along the selected ray as a car.',
       gt: 'A red truck sits among several orange cars near the curb.',
       raylift: 'RayLift predicts a truck at the selected location.',
-      caption: 'ALOcc detects part of the truck but labels it as a car where the ray intersects it. RayLift identifies the truck at that location.',
-      reference: 'The red truck sits between parked cars. RayLift gives the truck its own class along the marked ray.'
+      reference: 'The red truck sits between two orange cars along the curb.'
     },
     motorcycle: {
       camera: 'A motorcycle is visible beyond the rear of a nearby car at night.',
-      alocc: 'ALOcc labels the farther motorcycle as a car.',
       gt: 'The labeled occupancy contains a motorcycle farther along the ray.',
       raylift: 'RayLift distinguishes the pink motorcycle from the orange car.',
-      caption: 'The motorcycle is visible just beyond the car. ALOcc labels both as cars along the marked line. RayLift identifies the motorcycle.',
-      reference: 'The pink voxels mark a motorcycle. RayLift recovers the motorcycle class, although the predicted shape differs from the reference.'
+      reference: 'The motorcycle appears in pink just beyond the orange car.'
     }
   };
   const $ = selector => document.querySelector(selector);
   const teaser = $('.rl-teaser');
-  let scene = 'truck-night', method = 'alocc';
+  let scene = 'truck-night';
   function refresh() {
     const data = scenes[scene];
-    for (const [id,view] of [['camera','camera'], ['baseline',method], ['output','raylift']]) {
+    for (const [id,view] of [['camera','camera'], ['reference','gt'], ['output','raylift']]) {
       const image = $('#rl-'+id);
       const path = 'assets/images/ray-'+scene+'-'+view+'.webp';
       if (image.getAttribute('src') !== path) image.src = path;
       image.alt = data[view];
     }
-    $('#rl-base-zoom').setAttribute('aria-label', method === 'gt' ? 'Enlarge ground truth' : 'Enlarge ALOcc prediction');
-    $('#rl-annotation').textContent = method === 'gt' ? data.reference : data.caption;
+    $('#rl-annotation').textContent = data.reference;
     for (const b of teaser.querySelectorAll('[data-scene]')) b.setAttribute('aria-pressed',String(b.dataset.scene === scene));
-    for (const b of teaser.querySelectorAll('[data-method]')) b.setAttribute('aria-pressed',String(b.dataset.method === method));
   }
   teaser.addEventListener('click',e => {
     const btn = e.target.closest('button');
-    if (!btn) return;
-    if (btn.dataset.scene) scene = btn.dataset.scene;
-    else if (btn.dataset.method) method = btn.dataset.method;
-    else return;
+    if (!btn || !btn.dataset.scene) return;
+    scene = btn.dataset.scene;
     refresh();
   });
   // Each dataset retains the last scene the reader selected.
