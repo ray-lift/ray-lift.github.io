@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:description" content="See how RayLift distinguishes a car from a truck behind it, then explore results on Occ3D-nuScenes, SurroundOcc and Occ3D-Waymo.">
   <meta property="og:url" content="https://ray-lift.github.io/">
-  <meta property="og:image" content="https://ray-lift.github.io/assets/video/overview-wide.webp">
+  <meta property="og:image" content="https://ray-lift.github.io/assets/images/ray-truck-raylift.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="citation_title" content="RayLift: Beyond Rank-One Lifting for 3D Occupancy Prediction">
   <meta name="citation_author" content="Hongjung Lee">
@@ -23,12 +23,10 @@
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.26376">
   <link rel="icon" href="assets/raylift.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/google-sans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/player.css">
-  <link rel="stylesheet" href="assets/demo.css">
-  <script defer src="assets/player.js"></script>
-  <script defer src="assets/demo.js"></script>
-  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/site.css?v=2">
+  <link rel="stylesheet" href="assets/player.css?v=2">
+  <script defer src="assets/player.js?v=2"></script>
+  <script defer src="assets/site.js?v=2"></script>
 </head>
 <body>
 <a class="skip-link" href="#overview">Skip to overview</a>
@@ -60,90 +58,105 @@
   </nav>
 </header>
 
-<figure class="pv-figure" id="overview" aria-label="RayLift overview" data-chapters="[[0, 3.72, &quot;One ray&quot;, &quot;Two depths on one ray&quot;, &quot;The marked camera ray passes through a car and the truck partly hidden behind it.&quot;], [4.85, 8.94, &quot;Scalar lifting&quot;, &quot;Scalar lifting&quot;, &quot;Standard lifting scales the same feature at every depth. The resulting vectors all lie on one line.&quot;], [9.65, 15.83, &quot;RayLift&quot;, &quot;Multi-feature lifting&quot;, &quot;RayLift mixes several learned features in different proportions at each depth along the ray.&quot;], [17.55, 21.5, &quot;Prediction&quot;, &quot;Occupancy prediction&quot;, &quot;ALOcc predicts a car at both depths. RayLift identifies the truck behind the car.&quot;]]">
-  <div class="pv-stage">
-    <video class="pv-film" width="1920" height="800" muted playsinline controls preload="metadata"
-           poster="assets/video/overview-wide.webp" aria-label="RayLift method animation" aria-describedby="pv-caption">
-      <source media="(max-width:640px)" src="assets/video/overview-mobile.mp4" type="video/mp4">
-      <source src="assets/video/overview-wide.mp4" type="video/mp4">
-      <a href="assets/video/overview-wide.mp4">Watch the RayLift overview</a>
-    </video>
-    <div id="pv-caption"><p>The marked camera ray passes through a car and the truck partly hidden behind it.</p></div>
-    <div class="pv-controls" hidden>
-      <button type="button" class="pv-icon pv-play" aria-label="Play overview" title="Play overview">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-          <path class="pv-start" d="M6 4.4a.8.8 0 0 1 1.2-.7l13 7.6a.8.8 0 0 1 0 1.4l-13 7.6a.8.8 0 0 1-1.2-.7z"/>
-          <path class="pv-pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+<section id="overview" aria-label="RayLift overview">
+  <svg aria-hidden="true" width="0" height="0" class="definitions">
+    <defs>
+      <g id="road" stroke-linejoin="round">
+        <path d="M14 120H331" stroke="#c5cdd8" stroke-width="1.4"/>
+        <g stroke="#44566f" stroke-width="1.6" fill="#edf2f8">
+          <path d="M54 106V94L58 87 77 82 92 65Q95 62 99 62H128L145 82 155 87 158 106Z"/>
+          <path d="M84 82L98 67H110V82ZM115 67H126L139 82H115Z" fill="#aec1d8" stroke="none"/>
+          <path d="M200 106V84L212 61H235V106ZM238 106V40H323V106Z"/>
+          <path d="M206 83L215 66H230V83Z" fill="#aec1d8" stroke="none"/>
+          <path d="M248 48V83M258 48V83M268 48V83M278 48V83M288 48V83M298 48V83M308 48V83" stroke="#d1dce8"/>
+        </g>
+        <g fill="#53637a" stroke="#f9fbff" stroke-width="2.6">
+          <circle cx="76" cy="108" r="11"/><circle cx="137" cy="108" r="11"/>
+          <circle cx="219" cy="108" r="11"/><circle cx="287" cy="108" r="11"/><circle cx="309" cy="108" r="11"/>
+        </g>
+        <path d="M24 95H267" stroke="#8432d5" stroke-width="2.5"/>
+        <path d="M105 103V138M267 103V138" stroke="#8293a7" stroke-dasharray="3 3"/>
+        <path d="M5 86H20V104H5ZM20 92L29 87V103L20 98Z" fill="#374a63"/>
+      </g>
+    </defs>
+  </svg>
+  <div class="sequence">
+    <figure class="story active" aria-label="Occlusion">
+      <h2>A car partly hides a truck</h2>
+      <div class="story-row">
+      <div><img src="assets/images/ray-truck-camera.webp" width="549" height="548" alt="A car partly blocks the view of a truck. The purple marker identifies one pixel on the car."><span>Camera image</span></div>
+      <div><img src="assets/images/ray-truck-gt.webp" width="692" height="456" alt="The purple line crosses the orange car and the red truck."><span>Ground truth</span></div>
+      <div><img src="assets/images/ray-truck-alocc.webp" width="692" height="456" alt="ALOcc assigns the car label to both positions."><span>ALOcc</span></div>
+      </div>
+      <figcaption>The car is orange and the truck is red. Along the purple line, ALOcc mistakes part of the truck for a car.</figcaption>
+    </figure>
+    <figure class="story" aria-label="Lifting" aria-hidden="true">
+      <h2>How RayLift separates near and far objects</h2>
+      <div class="story-row">
+      <div><img src="assets/images/ray-truck-camera.webp" width="549" height="548" alt="A car partly blocks the view of a truck. The purple marker identifies one pixel on the car."><span>Camera image</span></div>
+      <div>
+        <svg viewBox="0 0 340 209" role="img" aria-label="The same pattern appears at both distances with different strength.">
+          <use href="#road"/>
+          <circle cx="105" cy="95" r="6" fill="#803fcb" stroke="white" stroke-width="2"/>
+          <circle cx="267" cy="95" r="6" fill="#803fcb" stroke="white" stroke-width="2"/>
+          <rect x="60" y="144" width="21" height="21" rx="3" fill="#7435c4" opacity="1"/><rect x="83" y="144" width="21" height="21" rx="3" fill="#9056d8" opacity="1"/><rect x="106" y="144" width="21" height="21" rx="3" fill="#b18ee3" opacity="1"/><rect x="129" y="144" width="21" height="21" rx="3" fill="#dbcbf5" opacity="1"/><rect x="222" y="144" width="21" height="21" rx="3" fill="#7435c4" opacity="0.6"/><rect x="245" y="144" width="21" height="21" rx="3" fill="#9056d8" opacity="0.6"/><rect x="268" y="144" width="21" height="21" rx="3" fill="#b18ee3" opacity="0.6"/><rect x="291" y="144" width="21" height="21" rx="3" fill="#dbcbf5" opacity="0.6"/>
+          <text x="105" y="188">Near</text><text x="267" y="188">Far</text>
         </svg>
-      </button>
-      <div class="pv-chapters" role="group" aria-label="Overview chapters"></div>
-      <span class="pv-time" aria-hidden="true">0:00 / 0:24</span>
-      <button class="pv-icon pv-full" type="button" aria-label="Full screen" title="Full screen">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg>
-      </button>
-      <input class="pv-seek" type="range" min="0" max="24" value="0" step="0.01" aria-label="Overview playback position">
-    </div>
-    <p class="pv-error" role="status" hidden>Video unavailable. <a href="assets/video/overview-wide.mp4">Open the MP4</a></p>
+        <span>Standard lifting</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 340 209" role="img" aria-label="The feature pattern changes between the two distances.">
+          <use href="#road"/>
+          <circle cx="105" cy="95" r="6" fill="#803fcb" stroke="white" stroke-width="2"/>
+          <circle cx="267" cy="95" r="6" fill="#1975db" stroke="white" stroke-width="2"/>
+          <rect x="60" y="144" width="21" height="21" rx="3" fill="#7435c4" opacity="1"/><rect x="83" y="144" width="21" height="21" rx="3" fill="#9056d8" opacity="1"/><rect x="106" y="144" width="21" height="21" rx="3" fill="#b18ee3" opacity="1"/><rect x="129" y="144" width="21" height="21" rx="3" fill="#dbcbf5" opacity="1"/><rect x="222" y="144" width="21" height="21" rx="3" fill="#bce4ff" opacity="1"/><rect x="245" y="144" width="21" height="21" rx="3" fill="#7bcafa" opacity="1"/><rect x="268" y="144" width="21" height="21" rx="3" fill="#3c95ed" opacity="1"/><rect x="291" y="144" width="21" height="21" rx="3" fill="#2365c9" opacity="1"/>
+          <text x="105" y="188">Near</text><text x="267" y="188">Far</text>
+        </svg>
+        <span>RayLift</span>
+      </div>
+      </div>
+      <figcaption>Standard lifting scales the same image feature at every depth. RayLift mixes several features differently at each depth.</figcaption>
+    </figure>
+    <figure class="story" aria-label="Prediction" aria-hidden="true">
+      <h2>RayLift distinguishes the truck behind the car</h2>
+      <div class="story-row">
+      <div><img src="assets/images/ray-truck-camera.webp" width="549" height="548" alt="A car partly blocks the view of a truck. The purple marker identifies one pixel on the car."><span>Camera image</span></div>
+      <div><img src="assets/images/ray-truck-alocc.webp" width="692" height="456" alt="ALOcc assigns the car label to both positions."><span>ALOcc</span></div>
+      <div><img src="assets/images/ray-truck-raylift.webp" width="692" height="456" alt="RayLift predicts a car nearby and a truck farther away."><span>RayLift</span></div>
+      </div>
+      <figcaption>Along the same line of sight, RayLift identifies the nearby car in orange and the farther truck in red.</figcaption>
+    </figure>
   </div>
-</figure>
+  <div class="story-controls" hidden>
+    <button type="button" aria-label="Pause overview" title="Pause overview">
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <path class="pause" d="M4 3H8V17H4ZM12 3H16V17H12Z"/>
+        <path class="play" d="M5 2L18 10 5 18Z"/>
+      </svg>
+    </button>
+    <div class="progress" aria-hidden="true"><i></i></div>
+  </div>
+</section>
 
 <section class="paper-abstract" id="abstract" aria-labelledby="abstract-title">
   <h2 id="abstract-title">Abstract</h2>
-  <p>Camera-based 3D semantic occupancy prediction requires inferring geometry and semantics behind visible surfaces, where foreground and occluded objects may belong to different classes along the same camera ray. Standard Lift-Splat-Shoot lifts 2D image features into 3D by assigning scalar-weighted copies along each ray, yielding a per-ray representation of rank at most one. Our analysis shows that, if scalar weighting alone provides insufficient feature separation across depths, the model requires additional variation from surrounding rays to confidently distinguish different semantic classes.</p>
-  <p>We introduce RayLift, which relaxes the rank-one restriction by learning multiple feature heads per ray and using geometry-conditioned optimal transport routing to form depth-dependent feature mixtures before voxel aggregation. Near-to-far spatial propagation and visibility-conditioned temporal fusion additionally support occupancy inference in occluded regions.</p>
-  <p>Experiments on Occ3D-nuScenes, SurroundOcc, and Occ3D-Waymo demonstrate consistent improvements. Notably, RayLift achieves <strong>45.4 RayIoU</strong> on Occ3D-nuScenes and <strong>36.6 mIoU</strong> on Occ3D-Waymo, exceeding ALOcc by 1.7 and 6.5 points, respectively.</p>
+  <p>To understand a street in 3D, a camera-based system needs to infer what lies behind the surfaces it can see. A single line of sight can pass through a car in front and a truck farther away. Many methods assign scaled copies of the same image feature to both positions, making the two vehicles harder to distinguish.</p>
+  <p>RayLift learns several features for each image location and combines them differently at each depth. It also uses nearby objects and earlier camera views to infer what is hidden. RayLift improves occupancy prediction on Occ3D-nuScenes, SurroundOcc and Occ3D-Waymo.</p>
 </section>
 
 <section class="method" id="method" aria-labelledby="method-title">
   <h2 id="method-title">Method</h2>
   <figure>
-    <button class="rl-zoom" type="button" aria-label="Enlarge the RayLift architecture"><img src="assets/images/pipeline.webp" alt="RayLift transforms surround-view image features into depth-dependent mixtures, aggregates them into voxels, then uses spatial and temporal context to predict semantic occupancy." width="1886" height="796" loading="lazy"></button>
-    <figcaption>RayLift first assigns features to depths along each camera ray. After voxel aggregation, it brings in evidence from nearer regions and earlier frames to infer what lies behind visible surfaces.</figcaption>
+    <button class="rl-zoom" type="button" aria-label="Enlarge the RayLift architecture"><img src="assets/images/pipeline.webp" alt="RayLift combines features from several cameras in 3D and uses nearby regions and earlier frames to predict what occupies each location." width="1886" height="796" loading="lazy"></button>
   </figure>
-  <section class="rld" aria-labelledby="rld-title">
-  <div class="rld-intro">
-    <h3 id="rld-title">Multi-feature lifting</h3>
-    <p>Scalar lifting scales one image feature along a ray, so all lifted vectors lie on a single line. RayLift learns several feature heads and uses geometry-conditioned optimal transport to mix them differently at each depth.</p>
-    <math display="block" aria-label="At depth d, the lifted feature equals the lifting mass times a weighted sum of the feature heads.">
-      <msub><mi mathvariant="bold">L</mi><mi>d</mi></msub><mo>=</mo>
-      <msub><mi>σ</mi><mi>d</mi></msub>
-      <munderover><mo>∑</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mi>G</mi></munderover>
-      <mi>p</mi><mo>(</mo><mi>g</mi><mo>∣</mo><mi>d</mi><mo>)</mo>
-      <msup><mi mathvariant="bold">F</mi><mrow><mo>(</mo><mi>g</mi><mo>)</mo></mrow></msup>
-    </math>
-    <p>At depth <i>d</i>, the weights <i>p(g&thinsp;|&thinsp;d)</i> determine the share of each head in the mixture. The lifting mass <i>σ<sub>d</sub></i> scales the result.</p>
-  </div>
-  <div class="rld-drawing" hidden>
-    <div class="rld-plots" role="img" aria-label="Lifted vectors for two depths on a single ray">
-      <div><strong>Scalar lifting</strong><svg viewBox="0 0 190 138" aria-hidden="true"></svg><span>Rank 1</span></div>
-      <div><strong>RayLift</strong><svg viewBox="0 0 190 138" aria-hidden="true"></svg><span>Rank 2</span></div>
-    </div>
-    <div class="rld-adjust">
-      <span class="rld-near">Near <b>58%</b></span>
-      <input type="range" aria-label="Share of lifting mass at the near depth" min="30" max="70" step="1" value="58" aria-describedby="rld-help">
-      <span class="rld-far">Far <b>42%</b></span>
-    </div>
-    <p id="rld-help">Move the slider to redistribute lifting mass along the ray.</p>
-  </div>
-  <div class="rld-values" hidden>
-    <table aria-label="RayLift routing weights by depth">
-      <thead><tr><th scope="col">Depth</th><th scope="col">Head 1</th><th scope="col">Head 2</th><th scope="col">Head 3</th></tr></thead>
-      <tbody>
-        <tr class="rld-near"><th scope="row">Near</th><td></td><td></td><td></td></tr>
-        <tr class="rld-far"><th scope="row">Far</th><td></td><td></td><td></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="rld-note">Illustration with two feature channels, two depths and three heads. RayLift uses 88 depth bins and eight heads on Occ3D-nuScenes.</p>
-</section>
   <div class="context">
     <div>
-      <h3>Near-to-far spatial context</h3>
-      <p>A nearby surface can explain why a farther region is hard to see. RayLift resamples the voxel grid in polar coordinates and applies a causal convolution along the radial axis. This lets farther voxels use evidence from nearer ones. The model maps the result back to the original grid and adds it to the voxel features.</p>
+      <h3>From images to 3D</h3>
+      <p>For each pixel, RayLift estimates where objects might lie along the viewing ray. It uses these depth estimates to decide which image features to emphasize at each distance. It then combines evidence from all cameras that cover the same 3D location.</p>
     </div>
     <div>
-      <h3>Visibility across frames</h3>
-      <p>A truck hidden by a car now may have been visible a moment ago. RayLift estimates visibility from the predicted distribution of the first surface depth on each ray. It carries this cue with earlier voxel features as it aligns them to the current frame, so the model can account for what each camera could see at the time.</p>
+      <h3>Inferring what is hidden</h3>
+      <p>The car in front tells us which parts of the road are blocked from view. An earlier frame may show the truck before the car moved in front of it. RayLift uses both clues, keeping track of which regions were visible in each frame.</p>
     </div>
   </div>
 </section>
@@ -159,8 +172,8 @@
     <figcaption class="rl-controls">
       <div class="rl-choices" role="group" aria-label="Choose an Occ3D-nuScenes scene">
         <button data-scene="truck-night" aria-pressed="true" type="button"><img src="assets/images/ray-truck-night-camera.webp" width="36" height="36" loading="lazy" alt="">Night traffic</button>
-        <button data-scene="truck" aria-pressed="false" type="button"><img src="assets/images/ray-truck-camera.webp" width="36" height="36" loading="lazy" alt="">Overpass</button>
-        <button data-scene="parked" aria-pressed="false" type="button"><img src="assets/images/ray-parked-camera.webp" width="36" height="36" loading="lazy" alt="">Parked cars</button>
+        <button data-scene="truck" aria-pressed="false" type="button"><img src="assets/images/ray-truck-camera.webp" width="36" height="36" loading="lazy" alt="">Truck in traffic</button>
+        <button data-scene="parked" aria-pressed="false" type="button"><img src="assets/images/ray-parked-camera.webp" width="36" height="36" loading="lazy" alt="">Parked vehicles</button>
         <button data-scene="motorcycle" aria-pressed="false" type="button"><img src="assets/images/ray-motorcycle-camera.webp" width="36" height="36" loading="lazy" alt="">Motorcycle</button>
       </div>
     </figcaption>
@@ -179,7 +192,7 @@
         <button class="rl-zoom" type="button" aria-label="Enlarge RayLift prediction"><img id="rl-output" src="assets/images/ray-truck-night-raylift.webp" alt="RayLift predicts a car in orange and a truck in red." width="692" height="478" loading="lazy"></button>
         <strong class="rl-label">RayLift</strong>
       </div>
-      <p class="rl-annotation" id="rl-annotation" aria-live="polite">The marked ray crosses a car and a truck behind it. ALOcc labels both as cars. RayLift identifies the truck.</p>
+      <p class="rl-annotation" id="rl-annotation" aria-live="polite">The car hides part of a truck. ALOcc labels both as cars along the purple line. RayLift distinguishes them.</p>
     </div>
   </figure>
   <figure class="panorama" id="surroundocc" aria-label="SurroundOcc predictions">
@@ -190,7 +203,7 @@
       <button type="button" data-src="assets/scenes/surroundocc-4.webp" data-alt="A tree-lined street" aria-pressed="false">Scene 0795</button>
     </div>
     <button class="rl-zoom" type="button" aria-label="Enlarge SurroundOcc scene 0331"><img src="assets/scenes/surroundocc-1.webp" width="1968" height="624" loading="lazy" alt="A truck at an intersection. Three camera views above ground truth and RayLift occupancy."></button>
-    <figcaption>The front-left, front and front-right cameras show the scene from the vehicle. The lower panels compare ground truth (left) with RayLift (right) from an elevated viewpoint.</figcaption>
+    <figcaption>The three front cameras show the scene from the vehicle. Below, ground truth and RayLift show the same street from above.</figcaption>
   </figure>
   <figure class="panorama" id="waymo" aria-label="Occ3D-Waymo predictions">
     <div class="scene-picker" role="group" aria-label="Choose an Occ3D-Waymo scene">
@@ -198,7 +211,7 @@
       <button type="button" data-src="assets/scenes/waymo-4.webp" data-alt="Pedestrians and a pickup truck" aria-pressed="false">Scene 073</button>
     </div>
     <button class="rl-zoom" type="button" aria-label="Enlarge Occ3D-Waymo scene 003"><img src="assets/scenes/waymo-2.webp" width="1968" height="642" loading="lazy" alt="A busy crosswalk. Three camera views above ground truth and RayLift occupancy."></button>
-    <figcaption>The front-left, front and front-right cameras show the scene from the vehicle. The lower panels compare ground truth (left) with RayLift (right) from an elevated viewpoint. The comparison covers the official camera-visible region. <a href="https://arxiv.org/pdf/2612.26376#page=25">See all four Waymo scenes in Figure 7.</a></figcaption>
+    <figcaption>The three front cameras show the scene from the vehicle. Below, ground truth and RayLift show the same street from above. Only areas visible to the cameras are shown. <a href="https://arxiv.org/pdf/2612.26376#page=25">See all four Waymo scenes in Figure 7.</a></figcaption>
   </figure>
 </section>
 

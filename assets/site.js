@@ -6,15 +6,15 @@
       alocc: 'ALOcc labels both vehicles as cars.',
       gt: 'The labeled scene contains an orange car and a red truck.',
       raylift: 'RayLift predicts a car in orange and a truck in red.',
-      caption: 'The marked ray crosses a car and a truck behind it. ALOcc labels both as cars. RayLift identifies the truck.',
+      caption: 'The car hides part of a truck. ALOcc labels both as cars along the purple line. RayLift distinguishes them.',
       reference: 'The labels show a car in orange and a truck in red. RayLift identifies both classes along the marked ray.'
     },
     truck: {
-      camera: 'A dark car sits in front of a truck under an overpass.',
+      camera: 'A dark car partly hides a truck in traffic.',
       alocc: 'ALOcc extends the car label to the farther truck.',
       gt: 'An orange car and a red truck lie along the selected ray.',
       raylift: 'RayLift identifies the farther vehicle as a red truck.',
-      caption: 'A car blocks the view of a truck beneath the overpass. ALOcc repeats the car label at the farther depth. RayLift predicts a truck there.',
+      caption: 'The truck rises above the roof of the car. RayLift identifies the truck even where the car blocks it from view.',
       reference: 'The purple line intersects two vehicle classes. RayLift recovers the truck label at the far end of the ray.'
     },
     parked: {
@@ -30,7 +30,7 @@
       alocc: 'ALOcc labels the farther motorcycle as a car.',
       gt: 'The labeled occupancy contains a motorcycle farther along the ray.',
       raylift: 'RayLift distinguishes the pink motorcycle from the orange car.',
-      caption: 'The motorcycle is visible in the photo but overlaps the car in the voxel grid. RayLift distinguishes the motorcycle farther along the ray.',
+      caption: 'The motorcycle is visible just beyond the car. ALOcc labels both as cars along the marked line. RayLift identifies the motorcycle.',
       reference: 'The pink voxels mark a motorcycle. RayLift recovers the motorcycle class, although the predicted shape differs from the reference.'
     }
   };

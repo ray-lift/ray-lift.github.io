@@ -5,11 +5,6 @@
   font-weight: 400 700;
   font-display: swap;
 }
-@font-face {
-  font-family:"Latin Modern Math";
-  src:url("fonts/latinmodern-math.otf") format("opentype");
-  font-display:swap;
-}
 :root{
   color-scheme:light;
   --ink:#182535; --deep:var(--ink); --body:#303f50; --muted:#596776;
@@ -56,8 +51,7 @@ figcaption{font-size:1rem;line-height:1.6;color:var(--body)}
 .paper-abstract p{line-height:1.66}
 .paper-abstract p+p{margin-top:.67em}
 .method figcaption{margin-top:16px}
-.method math{font-family:"Latin Modern Math",math}
-.context{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);margin-top:1.7rem;padding-top:1.7rem;border-top:1px solid var(--rule)}
+.context{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);margin-top:1.7rem}
 .context p{line-height:1.58}
 
 /* Dataset selection and the same-ray comparisons. */
