@@ -69,7 +69,7 @@ figcaption{font-size:1rem;line-height:1.6;color:var(--body)}
 .film-controls button:hover,.film-controls a:hover{color:var(--blue);background:var(--tint)}
 .film-controls input{flex:1;min-width:0;height:32px;margin:0;accent-color:var(--blue);cursor:pointer}
 .film-controls button:not(.playing) .pause,.film-controls button.playing .play{display:none}
-.panorama figcaption,.mask-note{margin:1.1rem auto 0;max-width:810px;text-align:center;text-wrap:balance}
+.mask-note{margin:1.1rem auto 0;max-width:810px;text-align:center;text-wrap:balance}
 .rl-zoom{display:block;width:100%;cursor:zoom-in;position:relative;isolation:isolate}
 .rl-zoom img{width:100%;height:auto;object-fit:contain}
 .rl-zoom:hover::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #afc9ed;border-radius:9px}
@@ -136,7 +136,7 @@ footer{margin-top:35px;padding-top:20px;border-top:1px solid var(--rule);color:v
   .scene-films .scene-picker{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
   .scene-films .scene-picker span{position:absolute;clip-path:inset(50%)}
   .film-controls{gap:5px;font-size:.8rem;margin-top:0}
-  .panorama figcaption,.mask-note{font-size:.92rem}
+  .mask-note{font-size:.92rem}
   .results figure{margin:1.4rem auto 2rem}
   .results figcaption{margin:0 0 .85rem}
   .rl-lightbox{padding:10px}
@@ -153,6 +153,6 @@ footer{margin-top:35px;padding-top:20px;border-top:1px solid var(--rule);color:v
 @media print{
   .page{padding:0}
   .hero-actions,.datasets,.scene-picker,.copy-button,.skip-link,.film-controls{display:none!important}
-  .panorama[hidden],.scene-films[hidden]{display:block!important}
+  .scene-films[hidden]{display:block!important}
   figure,.citation-block,.rld{break-inside:avoid}
 }

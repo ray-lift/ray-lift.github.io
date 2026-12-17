@@ -62,7 +62,7 @@
       if (choice.getAttribute('aria-pressed') === 'true') return;
       for (const item of choices) item.setAttribute('aria-pressed',String(item === choice));
       video.setAttribute('aria-label',dataset + ' ' + choice.textContent.toLowerCase());
-      video.poster = choice.dataset.src.replace(/\.mp4$/,'.webp');
+      video.poster = choice.dataset.src.replace(/\.mp4(?=[?#]|$)/,'.webp');
       video.src = link.href = choice.dataset.src;
       sync();
     });
@@ -80,17 +80,6 @@
     sync();
   }
 
-  for (const panel of document.querySelectorAll('.panorama')) {
-    const picture = panel.querySelector('img');
-    const trigger = panel.querySelector('.rl-zoom');
-    const buttons = panel.querySelectorAll('[data-src]');
-    for (const choice of buttons) choice.addEventListener('click', () => {
-      for (const item of buttons) item.setAttribute('aria-pressed',String(item === choice));
-      picture.src = choice.dataset.src;
-      picture.alt = choice.dataset.alt + '. Three camera views above ground truth and RayLift occupancy.';
-      trigger.setAttribute('aria-label', 'Enlarge ' + panel.getAttribute('aria-label').split(' ')[0] + ' ' + choice.textContent.toLowerCase());
-    });
-  }
   const modal = $('.rl-lightbox');
   for (const b of document.querySelectorAll('.rl-zoom')) b.addEventListener('click', () => {
     const img = b.querySelector('img').cloneNode();
